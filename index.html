@@ -1,84 +1,215 @@
 <!doctype html>
-<html lang="en" class="dark" style="background-color:#050608;color:#F4F5F7;">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#050608" />
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050608">
+  <meta name="referrer" content="no-referrer">
 
-    <title>SeldenLean — Precedent under uncertain records</title>
-    <meta
-      name="description"
-      content="Two readings, five defense wins. Which cases would you set aside? Try the example, inspect the Lean 4 proofs and replay the analysis of 695 judgments."
-    />
-    <meta name="author" content="Vinícius M. Pimenta" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href="https://seldenlean.tech/" />
+  <title>SeldenLean: the price of ambiguous precedent</title>
+  <meta name="description" content="Two lawyers read the same old case and disagree about its facts. An opinion that has to hold up on both accounts costs more. SeldenLean proves how much, in Lean 4.">
+  <meta name="author" content="Vinícius M. Pimenta">
+  <link rel="canonical" href="https://seldenlean.tech/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-    <!-- OpenGraph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="SeldenLean" />
-    <meta property="og:title" content="SeldenLean — Precedent under uncertain records" />
-    <meta
-      property="og:description"
-      content="Two readings, five defense wins. Which cases would you set aside? Try the example, inspect the Lean 4 proofs and replay the analysis of 695 judgments."
-    />
-    <meta property="og:url" content="https://seldenlean.tech/" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SeldenLean">
+  <meta property="og:url" content="https://seldenlean.tech/">
+  <meta property="og:title" content="SeldenLean: the price of ambiguous precedent">
+  <meta property="og:description" content="Two lawyers read the same old case and disagree about its facts. What does it cost an opinion to hold up on both accounts?">
+  <meta property="og:image" content="https://seldenlean.tech/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The price of one doubt about one old case. Two lawyers disagree about what an old plaintiff had, so a new opinion has to cite two facts instead of one.">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://seldenlean.tech/preview.png" />
-    <meta name="twitter:image:alt" content="SeldenLean. Two readings of five cases drawn above the question of which facts a ruling must cite." />
-    <meta property="og:image" content="https://seldenlean.tech/preview.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Two readings disagree at K1 and K2, then agree on A in the final three cases." />
-    <meta name="twitter:title" content="SeldenLean — Precedent under uncertain records" />
-    <meta
-      name="twitter:description"
-      content="Two readings, five defense wins. Which cases would you set aside? Try the example, inspect the Lean 4 proofs and replay the analysis of 695 judgments."
-    />
+  <meta name="citation_title" content="SeldenLean: the price of ambiguous precedent">
+  <meta name="citation_author" content="Vinícius M. Pimenta">
+  <meta name="citation_public_url" content="https://seldenlean.tech/">
+  <meta name="citation_language" content="en">
 
-    <!-- Google Scholar / Highwire Citation Metadata -->
-    <meta name="citation_title" content="SeldenLean: Reasoning with precedent under multiple readings" />
-    <meta name="citation_author" content="Vinícius M. Pimenta" />
-    <meta name="citation_public_url" content="https://seldenlean.tech/" />
-    <meta name="citation_language" content="en" />
-    <meta name="referrer" content="no-referrer" />
-    <meta
-      name="citation_keywords"
-      content="Lean 4; formal legal reasoning; precedent; Horty reason model; uncertain records; theorem proving"
-    />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/workbench.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the content</a>
 
-    <!-- Fonts: Google Fonts (Inter 400/500/600/700, IBM Plex Mono 400/500) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="/assets/index-CNCJIoKG.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-YcPWArIP.css">
-  </head>
-  <body
-    class="bg-obsidian text-ink font-sans antialiased selection:bg-proof/25 selection:text-ink"
-    style="background-color:#050608;color:#F4F5F7;"
-  >
-    <div id="root"></div>
-    <noscript>
-      <main style="margin:8vh auto;padding:1.5rem;max-width:40rem;font:1.15rem/1.65 system-ui">
-        <h1>SeldenLean</h1>
-        <p>Two readers agree the defense won five cases. How many factors must a new ruling cite to work under both readings?</p>
-        <p>Each pair lists the factor needed by each reader. The five pairs are BC, DE, AA, AA and AA.
-        Set aside BC and DE and one factor suffices. Set aside two copies of AA and you still need all five factors.</p>
-        <p><a style="color:#34d399" href="https://github.com/vinicius-pi/SeldenLean/blob/fa31d79aa983c1c64f841b34ccf3b853990c7a03/PrecedentLean/RestorationSharp.lean#L168-L184">Read the proof in Lean 4</a></p>
-        <h2 id="transfer-audit">Transfer audit</h2>
-        <p>A sign-off policy is certified on two readings of a rule and then runs against four. Every one-step check passes.
-        A Lean 4 program on SeldenLean v0.3.0, whose decision procedure is proved sound and which runs as native code, replays the approved two-step plan on all four readings and finds the branch that fails, inspect_scope then export_report under Security · aggregate, in about 30 ms.
-        For this policy the verdict is also a kernel-checked theorem.</p>
-        <p><a style="color:#34d399" href="https://github.com/vinicius-pi/selden-transfer-audit">Verifier source and receipts</a></p>
-        <p>The interactive example requires JavaScript. Contact <a style="color:#34d399" href="mailto:vinicius@seldenlean.tech">Vinícius M. Pimenta</a> or write to <a style="color:#34d399" href="mailto:research@seldenlean.tech">research@seldenlean.tech</a>.</p>
-      </main>
-    </noscript>
-  </body>
+  <header id="top">
+    <a class="wordmark" href="#top">SELDENLEAN</a>
+    <nav aria-label="Page">
+      <a href="#workbench">Five cases</a>
+      <a href="#results">Results</a>
+      <a href="#readers">Readers</a>
+      <a href="#reproduce">Check it</a>
+      <a href="https://github.com/vinicius-pi/SeldenLean">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="hero">
+      <div>
+        <p class="kicker">Theorems about precedent, proved in Lean 4</p>
+        <h1>The price of one doubt about one old case</h1>
+        <p>An old case went to the defendant. Two lawyers read the judgment. One says the plaintiff in that case had given notice but had no receipt. The other says she had a receipt but never gave notice. Now the same defense is raised against you, and you have both.</p>
+        <p>If you knew which lawyer was right, one fact would get you past the old case: the one that plaintiff did not have. You don't know, so an opinion in your favor has to cite both.</p>
+        <p>SeldenLean works out how high this price can go, what brings it down, and when asking a court to settle the doubt makes things worse.</p>
+        <p class="actions">
+          <a class="button primary" href="#workbench">Try five cases</a>
+          <a class="button" href="#results">Read the results</a>
+        </p>
+      </div>
+
+      <figure class="panel">
+        <table>
+          <caption>What the old plaintiff had</caption>
+          <thead>
+            <tr><td></td><th scope="col">Notice</th><th scope="col">Receipt</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">First lawyer says</th><td class="disputed">yes</td><td class="disputed">no</td></tr>
+            <tr><th scope="row">Second lawyer says</th><td class="disputed">no</td><td class="disputed">yes</td></tr>
+            <tr><th scope="row">You have</th><td>yes</td><td>yes</td></tr>
+            <tr class="cite"><th scope="row">You must cite</th><td>notice</td><td>receipt</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Two facts, where one would do if you knew who was right. <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Selden/Examples.lean#L24-L42">Checked in Lean</a></figcaption>
+      </figure>
+    </section>
+
+    <section id="workbench">
+      <h2>Five old cases, two readers</h2>
+      <p>The defendant won all five for the same reason, and that reason is now raised against you. You have facts A, B, C, D and E. Each old plaintiff had all of them except one, and the two readers disagree about which one was missing in K1 and in K2.</p>
+      <p>To get past a case, your opinion has to cite the fact that was missing there. It has to work whichever reader is right.</p>
+      <p>A court may agree to set old cases aside. Two are enough to get down to one fact, if they are the right two. Set aside the wrong two and you still need all five.</p>
+
+      <div class="bench">
+        <table id="cases">
+          <caption>What the old plaintiff was missing</caption>
+          <thead>
+            <tr><th scope="col">Case</th><th scope="col">Reader 1</th><th scope="col">Reader 2</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">K1</th><td class="disputed">B</td><td class="disputed">C</td></tr>
+            <tr><th scope="row">K2</th><td class="disputed">D</td><td class="disputed">E</td></tr>
+            <tr><th scope="row">K3</th><td>A</td><td>A</td></tr>
+            <tr><th scope="row">K4</th><td>A</td><td>A</td></tr>
+            <tr><th scope="row">K5</th><td>A</td><td>A</td></tr>
+          </tbody>
+        </table>
+
+        <div class="panel result">
+          <p class="label">Your opinion must cite</p>
+          <p class="count"><strong id="count">5</strong> <span id="unit">facts</span></p>
+          <p class="letters" id="letters" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></p>
+          <p id="note" role="status">Nothing is set aside, so it has to cite all five.</p>
+          <p id="reset"></p>
+        </div>
+      </div>
+
+      <table id="prices">
+        <caption>The best you can do</caption>
+        <tbody>
+          <tr><th scope="row">Cases set aside</th><td>0</td><td>1</td><td>2</td></tr>
+          <tr><th scope="row">Facts to cite</th><td>5</td><td>3</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <p class="source">Lean checks these prices, and the wrong two, <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Selden/Examples.lean#L79-L98">in the library's own examples</a>.</p>
+    </section>
+
+    <section id="results">
+      <span id="capstone"></span>
+      <h2>What is proved</h2>
+      <p>Each result links to its exact statement and to its proof, at one fixed version of the library.</p>
+
+      <article>
+        <h3>There is no ceiling</h3>
+        <p>One old case that can be read in <i>n</i> ways can force an opinion to cite <i>n</i> facts, where a single fact would do if the right reading were known.</p>
+        <ul class="refs">
+          <li><code>one_case</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Challenge.lean#L33-L43" aria-label="one_case, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Selden/Price.lean#L130-L169" aria-label="one_case, proof">proof</a></li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Setting cases aside has an exact exchange rate</h3>
+        <p>Setting aside an old case that could be answered saves at most one citation per reading. Some records reach that limit at every step. The five cases above do, at two citations a case.</p>
+        <ul class="refs">
+          <li><code>Record.restore</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Challenge.lean#L49-L54" aria-label="Record.restore, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Selden/SetAside.lean#L86-L117" aria-label="Record.restore, proof">proof</a></li>
+          <li><code>price_list</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Challenge.lean#L65-L73" aria-label="price_list, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Selden/Price.lean#L328-L345" aria-label="price_list, proof">proof</a></li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>What readers disagree about matters more than how many there are</h3>
+        <p>Suppose they agree on what the losing side had in each old case, and argue about anything else, such as why it lost. Then putting a case back never costs more than one citation, with two readings or with two thousand.</p>
+        <ul class="refs">
+          <li><code>Record.restore_of_agree</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Challenge.lean#L56-L61" aria-label="Record.restore_of_agree, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Selden/SetAside.lean#L131-L161" aria-label="Record.restore_of_agree, proof">proof</a></li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Asking first can lose you the case</h3>
+        <p>You could bring a small test case, to see which reading the court follows. There is a record with two test cases to choose from. A court that gives one reason at a time has to answer both the same way, and its reason tells you which reading is right. After the first test you can still win your own dispute. After the second you cannot, whatever you cite. The second test included your own facts, and its answer is now a precedent.</p>
+        <ul class="refs">
+          <li><code>two_tests</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Challenge.lean#L83-L104" aria-label="two_tests, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Selden/TestCase.lean#L160-L196" aria-label="two_tests, proof">proof</a></li>
+          <li><code>lost_test_binds</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Challenge.lean#L75-L81" aria-label="lost_test_binds, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Selden/TestCase.lean#L29-L38" aria-label="lost_test_binds, proof">proof</a></li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>The model underneath</h3>
+        <p>Precedent works here the way it does in John Horty's <a href="https://doi.org/10.1017/S1352325211000036">reason model</a>. A new ruling may go either way, as long as it does not contradict an old one. The first theorem shows that the library's test for contradiction is the same as Horty's. The second says what a shortest opinion is: the smallest set of facts that answers every case in the way.</p>
+        <ul class="refs">
+          <li><code>consistent_iff_no_cycle</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Challenge.lean#L15-L20" aria-label="consistent_iff_no_cycle, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Selden/Gap.lean#L23-L40" aria-label="consistent_iff_no_cycle, proof">proof</a></li>
+          <li><code>shortest_opinion</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Challenge.lean#L24-L31" aria-label="shortest_opinion, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Selden/Gap.lean#L158-L170" aria-label="shortest_opinion, proof">proof</a></li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>What the proofs do not say</h3>
+        <p>They do not say that the model is good law. Real courts also weigh facts, argue about when two facts are the same, and care which court decided the old case. None of that is modeled. The records that reach the highest price were built to reach it. No mathematician or lawyer has reviewed the definitions independently.</p>
+      </article>
+    </section>
+
+    <section id="readers">
+      <span id="article-6"></span>
+      <h2>Do readers really disagree?</h2>
+      <p>Yes. For a <a href="https://doi.org/10.1145/3594536.3595158">study published in 2023</a>, 27 people annotated judgments of the European Court of Human Rights on the right to a fair trial. All 27 read the same 8 judgments. On none of the 8 did everyone record the same facts, and one judgment came back in 18 different versions.</p>
+      <p>The price depends on what the losing side had. The readers disagree about that in 44 of the 375 judgments that more than one person read. A new dispute can then get past the judgment on one person's reading and fail on another's, whatever it cites.</p>
+      <p>The data cannot show how often that happens in practice. Hardly anyone recorded the losing side's facts: 133 of them, against 2,347 for the winner.</p>
+      <p class="source">The <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/data/README.md">table and the script</a> are in the library. The annotations are by Jack Mumford, Katie Atkinson and Trevor Bench-Capon and their annotators, <a href="https://github.com/jamumford/ECHR_Article6_ADM_Ascribe/tree/786da0935e9d996edf5d33188ea5be9ea5b204ce">released under CC0</a>.</p>
+    </section>
+
+    <section id="reproduce">
+      <span id="topology"></span>
+      <h2>Check it yourself</h2>
+      <p>You need <a href="https://lean-lang.org/install/">Lean's installer</a>, which fetches the right version. The library uses nothing else.</p>
+      <pre tabindex="0" aria-label="Commands"><code>git clone https://github.com/vinicius-pi/SeldenLean
+cd SeldenLean
+git checkout b75dd7154f28354c23bf1b90408ecafb7175f643
+
+lake build                    # the proofs
+lake test                     # no sorry, no axiom of choice
+lake exe selden               # the prices above
+lake comparator --paranoid    # Lean's own referee (Linux, needs bubblewrap)
+python3 data/article6.py      # the 27 readers</code></pre>
+      <p>You do not have to read the proofs to trust the results. Read the definitions in <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Selden/Basic.lean">Selden/Basic.lean</a> and the eight statements in <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/Challenge.lean">Challenge.lean</a>, about 220 lines in all. The comparator confirms that the library proves exactly those statements and has six proof checkers go over the proofs. <a href="https://github.com/vinicius-pi/SeldenLean/commit/b75dd7154f28354c23bf1b90408ecafb7175f643/checks">It passed on this version</a>.</p>
+    </section>
+
+    <section id="transfer-audit">
+      <h2>A related check</h2>
+      <p>The same trouble turns up outside the law. A sign-off policy is approved on two readings of a rule and then runs against four. Every one-step check still passes. The two-step plan that was approved does not. A separate Lean program finds the branch where it fails, and <a href="https://github.com/vinicius-pi/selden-transfer-audit/blob/451f7fa4a0066ccdfda30308a43ebb329b3d507e/lean/ExportFixture.lean#L76-L81">a kernel-checked theorem</a> confirms the verdict for that example.</p>
+      <p class="source">The program is <a href="https://github.com/vinicius-pi/selden-transfer-audit">selden-transfer-audit</a>, built on SeldenLean 0.3.0.</p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <p>Vinícius M. Pimenta directs the project. AI systems wrote most of the Lean code and drafted most of the text under his direction, and <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/docs/research-metadata.yaml">the project's metadata</a> names them. Lean checks a proof the same way whoever wrote it.</p>
+    <p><a href="mailto:vinicius@seldenlean.tech">vinicius@seldenlean.tech</a> for a question about a proof (include the theorem's name). <a href="mailto:research@seldenlean.tech">research@seldenlean.tech</a> for anything else.</p>
+    <p><a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/CITATION.cff">How to cite</a> · <a href="https://github.com/vinicius-pi/SeldenLean/blob/b75dd7154f28354c23bf1b90408ecafb7175f643/LICENSE">Apache 2.0</a> · <a href="https://github.com/vinicius-pi/SeldenLean/tree/v0.3.1">Versions up to 0.3.1</a> had more results under other names · <a href="https://github.com/vinicius-pi/seldenlean.tech">Source of this page</a></p>
+  </footer>
+</body>
 </html>
