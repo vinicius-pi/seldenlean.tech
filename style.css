@@ -12,7 +12,9 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* No smooth scrolling. Other pages link straight to #workbench and #article-6, and an animated
+   jump can leave the reader at the top. */
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0 auto;
   max-width: 70rem;
@@ -161,6 +163,5 @@ footer p:first-child { margin-top: 0; }
   nav a { font-size: 0.875rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   #cases button::after { transition: none; }
 }
