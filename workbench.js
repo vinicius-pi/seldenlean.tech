@@ -6,6 +6,71 @@ const [counts, best] = [...document.querySelectorAll('#prices tr')].map(row => [
 const byId = id => document.getElementById(id);
 const asides = new Set();
 
+// The diagram and the detailed table share one selection and one calculation.
+const scene = document.querySelector('.scene');
+const restart = byId('restart');
+const pair = byId('pair');
+const controls = rows.map(row => {
+  const id = row.querySelector('th').textContent;
+  const sheet = scene.querySelector(`[data-sheet="${id}"]`);
+  const marks = scene.querySelector(`[data-facts="${id}"]`);
+  const [x, y] = sheet.getAttribute('transform').match(/\d+/g).map(Number);
+  const button = document.createElement('button');
+  button.className = 'select-case';
+  button.textContent = id;
+  button.type = 'button';
+  button.style.left = x / 960 * 100 + '%';
+  button.style.top = (y - 224) / 620 * 100 + '%';
+  button.addEventListener('pointerenter', () => sheet.classList.add('inspected'));
+  button.addEventListener('pointerleave', () => sheet.classList.remove('inspected'));
+  button.addEventListener('click', () => row.querySelector('button').click());
+  scene.append(button);
+  return { row, id, sheet, marks, button };
+});
+const answer = document.querySelector('.answer');
+const tiles = [...cited].sort((a,b) => a.textContent.localeCompare(b.textContent)).map(cell => {
+  const tile = document.createElement('span');
+  tile.textContent = cell.textContent;
+  answer.querySelector('.citations').append(tile);
+  return tile;
+});
+pair.hidden = false;
+restart.closest('.verdict').hidden = false;
+scene.classList.add('interactive');
+
+function showSelection(count, letters) {
+  for (const {row, id, sheet, marks, button} of controls) {
+    const out = asides.has(row);
+    sheet.classList.toggle('removed', out);
+    marks.classList.toggle('removed', out);
+    button.setAttribute('aria-label', (out ? 'Restore ' : 'Set aside ') + id);
+    button.classList.toggle('removed', out);
+  }
+  const chosenPair = asides.size === 2 && rows.slice(0, 2).every(row => asides.has(row));
+  pair.textContent = chosenPair ? 'Restore K1 and K2' : asides.size ? 'Try K1 and K2' : 'Set aside K1 and K2';
+  restart.disabled = !asides.size;
+  answer.querySelector('.measure').textContent = count + (count === 1 ? ' fact' : ' facts') + ' required';
+  for (const tile of tiles) tile.hidden = !letters.includes(tile.textContent);
+  byId('hint').textContent = !asides.size ? 'Select a case in the diagram to set it aside.' :
+      !letters.length ? 'All cases are set aside. Cite any one fact.' :
+      chosenPair ? 'A distinguishes all three remaining cases.' :
+      rows.filter(row => asides.has(row)).map(row => row.querySelector('th').textContent).join(', ') + ' set aside';
+}
+
+function resetCases() {
+  asides.clear();
+  update();
+}
+restart.addEventListener('click', resetCases);
+pair.addEventListener('click', () => {
+  const restore = asides.size === 2 && rows.slice(0, 2).every(row => asides.has(row));
+  asides.clear();
+  if (!restore) for (const row of rows.slice(0, 2)) asides.add(row);
+  update();
+});
+byId('reset').hidden = false;
+byId('reset').addEventListener('click', resetCases);
+
 function note(count, letters) {
   const out = asides.size;
   if (out === 0) return 'K1 requires B and C. K2 requires D and E. A covers the other three cases.';
@@ -20,6 +85,7 @@ function update() {
   const left = rows.filter(row => !asides.has(row));
   const letters = [...new Set(left.flatMap(row => [...row.querySelectorAll('.fact')].map(cell => cell.textContent)))].sort();
   const count = Math.max(1, letters.length);
+  showSelection(count, letters);
   byId('count').textContent = count;
   byId('unit').textContent = count === 1 ? 'fact' : 'facts';
   byId('note').textContent = note(count, letters);

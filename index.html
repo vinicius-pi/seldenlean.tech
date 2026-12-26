@@ -53,9 +53,7 @@
         <a href="#reproduce"><span>05</span> Reproduce</a>
       </nav>
       <div class="utilities">
-        <a href="mailto:vinicius@seldenlean.tech" aria-label="Email Vinícius"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="3" width="14" height="10" rx="1"/><path d="m1 4 7 5 7-5"/></svg><span>vinicius@seldenlean.tech</span></a>
-        <a href="https://github.com/vinicius-pi/SeldenLean" aria-label="SeldenLean on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3" r="2"/><circle cx="12" cy="3" r="2"/><circle cx="4" cy="13" r="2"/><path d="M4 5v6M12 5q0 4-8 4"/></svg><span>vinicius-pi/SeldenLean</span></a>
-        <button id="jump" type="button" aria-haspopup="dialog" aria-label="Jump to a section" hidden>Ctrl K</button>
+        <a href="https://github.com/vinicius-pi/SeldenLean" aria-label="SeldenLean on GitHub">GitHub <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M3 3H13V13"/></svg></a>
         <button id="menu" type="button" aria-haspopup="dialog" aria-label="Menu" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5h14M1 11h14"/></svg></button>
       </div>
     </div>
@@ -70,50 +68,104 @@
   <main id="content">
     <section class="hero" id="top">
       <div class="wrap">
-        <svg class="lattice" viewBox="0 0 760 330" role="img" aria-labelledby="readings-title">
-          <title id="readings-title">Missing facts by case. The readers disagree on K1 and K2. Both say A was missing in K3, K4 and K5.</title>
-          <g class="guides">
-            <path d="M168 58V282M308 58V282M448 58V282M588 58V282M728 58V282"/>
-          </g>
-          <g class="labels">
-            <text class="key" x="0" y="36">Missing facts</text>
-            <text x="168" y="36">K1</text><text x="308" y="36">K2</text><text x="448" y="36">K3</text>
-            <text x="588" y="36">K4</text><text x="728" y="36">K5</text>
-          </g>
-          <g class="reading first">
-            <text x="0" y="107">Reader 1</text>
-            <path d="M132 102H168C224 102 238 76 308 76C397 76 362 170 448 170"/>
-            <g transform="translate(168 102)"><rect/><text>B</text></g>
-            <g transform="translate(308 76)"><rect/><text>D</text></g>
-          </g>
-          <g class="reading second">
-            <text x="0" y="243">Reader 2</text>
-            <path d="M132 238H168C224 238 238 264 308 264C397 264 362 170 448 170"/>
-            <g transform="translate(168 238)"><rect/><text>C</text></g>
-            <g transform="translate(308 264)"><rect/><text>E</text></g>
-          </g>
-          <g class="reading both">
-            <path d="M448 170H728"/>
-            <g transform="translate(448 170)"><rect/><text>A</text></g>
-            <g transform="translate(588 170)"><rect/><text>A</text></g>
-            <g transform="translate(728 170)"><rect/><text>A</text></g>
-          </g>
-        </svg>
         <div class="intro">
-          <div>
-            <p class="kicker">Lean 4 · Horty<span>’s reason model</span> · <span>Source </span>002e97a</p>
-            <h1>Precedent under<br> uncertain records</h1>
-            <p class="abstract">Two lawyers read five judgments. They agree that the plaintiffs lost but disagree about which facts were missing. How many facts must a new ruling cite to hold up under both readings?</p>
-            <div class="actions">
-              <a class="button" href="#workbench">Try the five cases</a>
-              <a href="#transfer-audit">Transfer audit</a>
-            </div>
+          <h1>Precedent under<br> uncertain records</h1>
+          <p class="abstract">Two lawyers read five judgments. Each letter marks a fact one of them says was missing. How many facts must a new ruling cite to distinguish all five cases on both readings?</p>
+          <div class="actions">
+            <button id="pair" type="button" hidden>Set aside K1 and K2</button>
+            <a href="#results">Read the proofs <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="release">
-            <p>SeldenLean v0.4.0</p>
-            <p>8 statements · 6 proof checkers</p>
-            <p><a href="#results">Browse the proofs</a></p>
+        </div>
+        <div class="scene">
+          <svg viewBox="0 0 960 620" role="img" aria-labelledby="readings-title">
+            <title id="readings-title">The two readers report different missing facts at K1 and K2. Both report A at K3, K4 and K5.</title>
+            <defs>
+              <linearGradient id="film" x1="0" y1="1" x2=".85" y2="0">
+                <stop stop-color="#121b25" stop-opacity=".24"/>
+                <stop offset=".5" stop-color="#283849" stop-opacity=".52"/>
+                <stop offset="1" stop-color="#667e91" stop-opacity=".72"/>
+              </linearGradient>
+              <linearGradient id="edge" x1="0" y1="1" x2=".45" y2="0">
+                <stop stop-color="#506477"/><stop offset=".62" stop-color="#7f92a5"/><stop offset="1" stop-color="#edf6ff"/>
+              </linearGradient>
+              <pattern id="etch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="skewY(26.565)">
+                <circle cx="2" cy="2" r=".85" fill="#d3e8fb" opacity=".42"/>
+              </pattern>
+              <pattern id="hatch" width="5" height="4" patternUnits="userSpaceOnUse" patternTransform="skewY(26.565)">
+                <path d="M0 0H5" stroke="#b2cada" stroke-width="1.2" opacity=".4"/>
+              </pattern>
+              <path id="leaf" d="M-102 -176l204 102v250l-204 -102Z"/>
+              <g id="glass">
+                <path d="M-102 -176l10 -3L112 -77v250l-10 3V-74Z" fill="#283847" stroke="#8b9eaf"/>
+                <use href="#leaf" fill="url(#film)" stroke="url(#edge)" stroke-width="1.8"/>
+                <use href="#leaf" fill="url(#etch)"/>
+                <path fill="url(#hatch)" d="M-101 -175l202 101v43l-202 -101ZM-101 34l202 101v40L-101 74Z"/>
+                <path d="M-101 -132l202 101M-101 34l202 101M-83 -166V83" fill="none" stroke="#bcd5ec" opacity=".45"/>
+                <path d="M-103 -156v-21l24 12M102 152v24l-24 -12M-103 51v23l23 12M102 -50v-24l-23 -11" stroke="#deedff" fill="none" stroke-width="2"/>
+              </g>
+            </defs>
+            <g class="projection" fill="none">
+              <path d="M13 486L911 218M13 586L911 318M135 620L930 382M30 393L938 122M62 251L910 -2"/>
+              <path d="M22 402l420 210M155 363l410 205M287 323l410 205M420 283l410 205M553 244l405 202M685 204l300 150"/>
+            </g>
+            <g transform="translate(800 198)" data-sheet="K5">
+              <use class="sheet" href="#glass"/>
+              <path class="leader" d="M0 -129V-202"/>
+              <text class="case-id" y="-184">K5</text>
+            </g>
+            <g transform="translate(646 244)" data-sheet="K4">
+              <use class="sheet" href="#glass"/>
+              <path class="leader" d="M0 -129V-202"/>
+              <text class="case-id" y="-184">K4</text>
+            </g>
+            <g transform="translate(492 290)" data-sheet="K3">
+              <use class="sheet" href="#glass"/>
+              <path class="leader" d="M0 -129V-202"/>
+              <text class="case-id" y="-184">K3</text>
+            </g>
+            <g transform="translate(338 336)" data-sheet="K2">
+              <use class="sheet" href="#glass"/>
+              <path class="leader" d="M0 -129V-202"/>
+              <text class="case-id" y="-184">K2</text>
+            </g>
+            <g transform="translate(184 382)" data-sheet="K1">
+              <use class="sheet" href="#glass"/>
+              <path class="leader" d="M0 -129V-202"/>
+              <text class="case-id" y="-184">K1</text>
+            </g>
+            <g class="threads" fill="none">
+              <path stroke="var(--first)" d="M4 373L184 319 338 273C418 249 428 292 492 290"/>
+              <path stroke="var(--second)" d="M4 499L184 445 338 399C418 375 428 309 492 290"/>
+              <path stroke="var(--ink)" d="M492 290L646 244 800 198 950 153"/>
+            </g>
+            <g data-facts="K1">
+              <g transform="translate(184 319)" color="var(--first)"><circle r="24"/><text y="1">B</text></g>
+              <g transform="translate(184 445)" color="var(--second)"><circle r="24"/><text y="1">C</text></g>
+            </g>
+            <g data-facts="K2">
+              <g transform="translate(338 273)" color="var(--first)"><circle r="24"/><text y="1">D</text></g>
+              <g transform="translate(338 399)" color="var(--second)"><circle r="24"/><text y="1">E</text></g>
+            </g>
+            <g data-facts="K3">
+              <g transform="translate(492 290)" color="var(--ink)"><circle r="24"/><text y="1">A</text></g>
+            </g>
+            <g data-facts="K4">
+              <g transform="translate(646 244)" color="var(--ink)"><circle r="24"/><text y="1">A</text></g>
+            </g>
+            <g data-facts="K5">
+              <g transform="translate(800 198)" color="var(--ink)"><circle r="24"/><text y="1">A</text></g>
+            </g>
+          </svg>
+          <div class="legend"><span class="first">Reader 1</span><span class="second">Reader 2</span></div>
+        </div>
+        <div class="verdict" hidden>
+          <div class="answer" role="status" aria-atomic="true">
+            <span class="measure"></span>
+            <span class="citations"></span>
           </div>
+          <p id="hint">Select a case in the diagram to set it aside.</p>
+          <button type="button" id="restart">Reset</button>
+          <a href="#workbench">View calculation <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
@@ -122,11 +174,11 @@
       <div class="wrap">
         <div class="head">
           <p class="kicker"><span>01</span> Workbench</p>
-          <h2>Which pair leaves one fact?</h2>
+          <h2>The five cases</h2>
           <a class="example-link" href="#example">One-case example</a>
           <p>The same defense won all five cases. The new plaintiff faces that defense with all five facts, A through E. Each earlier plaintiff lacked one. In K1, one reader says B was missing and the other says C. To distinguish K1 on both readings, the court must cite B and C.</p>
           <div>
-            <p>One fact can distinguish several cases. Set aside two cases, then count the distinct letters left. Can you find a pair that leaves only A? Can you find one that still requires all five facts?</p>
+            <p>The last three plaintiffs all lacked A. Setting aside K3 and K4 saves nothing because K5 still requires A. Set aside K1 and K2 instead and A is all the ruling needs.</p>
           </div>
         </div>
 
@@ -202,7 +254,7 @@
         <div class="head">
           <p class="kicker"><span>02</span> Results</p>
           <h2>Theorems and proofs</h2>
-          <p>SeldenLean counts the facts a ruling must cite to distinguish earlier cases. Each statement below links to its proof in Lean 4.</p>
+          <p>SeldenLean v0.4.0 formalizes Horty’s reason model in Lean 4. Each statement links to its proof.</p>
         </div>
 
         <div class="findings">
@@ -321,7 +373,7 @@
       <div class="wrap">
         <div class="head">
           <p class="kicker"><span>03</span> Article 6</p>
-          <h2>Where readers disagreed</h2>
+          <h2>Eight judgments, 27 readers</h2>
           <p>In a <a href="https://doi.org/10.1145/3594536.3595158">study published in 2023</a>, 27 people annotated judgments of the European Court of Human Rights on the right to a fair trial. All 27 read the same 8 judgments. On none of the 8 did everyone record the same facts, and one judgment came back in 18 different versions.</p>
           <p>Readers disagreed about facts favoring the losing side in 44 of the 375 judgments that more than one person read. In the model, a new claim can then succeed on one reading and fail on another, whatever facts it cites.</p>
         </div>
@@ -356,7 +408,7 @@
       <div class="wrap split">
         <div>
           <p class="kicker"><span>04</span> Transfer audit</p>
-          <h2>Where the export plan fails</h2>
+          <h2>The export fails at step two</h2>
           <p>In this example, both Compliance readings approve an export plan. Both Security readings reject it at the second step. Every one-step plan approved by Compliance still passes under all four readings. The audit identifies the failing branch. <a href="https://github.com/vinicius-pi/selden-transfer-audit/blob/451f7fa4a0066ccdfda30308a43ebb329b3d507e/lean/ExportFixture.lean#L76-L81">A kernel-checked theorem</a> confirms this result.</p>
           <p class="source">The program is <a href="https://github.com/vinicius-pi/selden-transfer-audit">selden-transfer-audit</a>, built on SeldenLean 0.3.0.</p>
         </div>
@@ -379,7 +431,7 @@
         <div>
           <p class="kicker"><span>05</span> Reproduce</p>
           <h2>Reproduce the results</h2>
-          <p>Install <a href="https://lean-lang.org/install/">Lean</a> and run the commands in order. The toolchain file selects the Lean version. The comparator requires Linux and bubblewrap. The Article 6 analysis uses Python 3.</p>
+          <p>Install <a href="https://lean-lang.org/install/">Lean</a> and run the commands in order. The toolchain file selects the Lean version. The comparator requires Linux and bubblewrap. The Article 6 analysis uses Python 3.9 or later.</p>
           <p>To review the model, read the definitions in <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Basic.lean">Selden/Basic.lean</a> and the eight statements in <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean">Challenge.lean</a>, about 220 lines in all. The comparator matches the proofs to those statements and runs six proof checkers. <a href="https://github.com/vinicius-pi/SeldenLean/commit/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/checks">It passed on this version</a>.</p>
         </div>
         <div class="commands">

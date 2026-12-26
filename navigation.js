@@ -6,8 +6,7 @@
   const list = find('#destinations');
   const links = [...document.querySelectorAll('header nav a')];
   const sections = links.map(link => find(link.hash));
-  const jump = find('#jump');
-  if (/Mac/.test(navigator.platform)) jump.textContent = '⌘ K';
+  const menu = find('#menu');
 
   function filter() {
     const query = input.value.trim().toLowerCase();
@@ -40,10 +39,9 @@
         list.querySelector('a:not([hidden])')?.click();
       }
     });
-    for (const trigger of [jump, find('#menu')]) {
-      trigger.addEventListener('click', openMenu);
-      trigger.hidden = false;
-    }
+    menu.title = /Mac/.test(navigator.platform) ? 'Find a section (⌘ K)' : 'Find a section (Ctrl K)';
+    menu.addEventListener('click', openMenu);
+    menu.hidden = false;
     document.addEventListener('keydown', event => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
@@ -52,14 +50,6 @@
       }
     });
     document.documentElement.classList.add('has-menu');
-  }
-
-  const reset = find('#reset');
-  if (find('#cases button')) {
-    reset.hidden = false;
-    reset.addEventListener('click', () => {
-      for (const button of document.querySelectorAll('#cases .aside button')) button.click();
-    });
   }
 
   const copy = find('#copy');

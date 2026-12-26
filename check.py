@@ -17,6 +17,7 @@ import re
 import struct
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -91,6 +92,14 @@ def check_five_cases():
     want = [(case, missing("true", case), missing("false", case)) for case in cases]
     rows = re.findall(r'scope="row">(K\d)</th><td[^>]*>(\w)</td><td[^>]*>(\w)</td></tr>', source)
     check(rows == want, f"the five cases are {want}, not {rows}")
+
+    # Each opening plane has one label. A shared fact has just one marker.
+    scene = ET.fromstring('<svg' + part('<div class="scene">', '</svg>').split('<svg', 1)[1] + '</svg>')
+    sheets = [(g.get("data-sheet"), g.findtext('text[@class="case-id"]')) for g in scene.findall('g[@data-sheet]')]
+    check(sheets == [(case, case) for case in reversed(cases)], "the case planes or their labels are wrong")
+    shown = [(g.get("data-facts"), [node.text for node in g.iter("text")]) for g in scene.findall('g[@data-facts]')]
+    check(shown == [(case, list(dict.fromkeys([a, b]))) for case, a, b in want],
+          f"the opening diagram shows the wrong missing facts: {shown}")
 
     prices = [int(p) for p in re.findall(r"some (\d+)", re.search(r"\[some \d+(, some \d+)+\]", examples)[0])]
     aside, facts = (list(map(int, re.findall(r"<td>(\d+)</td>", re.search(rf"{row}</th>.*", source)[0])))
