@@ -46,18 +46,17 @@
         SeldenLean
       </a>
       <nav aria-label="Sections">
-        <a href="#workbench"><span>01</span> Workbench</a>
-        <a href="#results"><span>02</span> Results</a>
-        <a href="#readers"><span>03</span> Article 6</a>
-        <a href="#transfer-audit"><span>04</span> Transfer audit</a>
-        <a href="#reproduce"><span>05</span> Reproduce</a>
+        <a href="#workbench">Workbench</a>
+        <a href="#results">Results</a>
+        <a href="#readers">Article 6</a>
+        <a href="#transfer-audit">Transfer audit</a>
+        <a href="#reproduce">Reproduce</a>
       </nav>
       <div class="utilities">
         <a href="https://github.com/vinicius-pi/SeldenLean" aria-label="SeldenLean on GitHub">GitHub <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M3 3H13V13"/></svg></a>
         <button id="menu" type="button" aria-haspopup="dialog" aria-label="Menu" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5h14M1 11h14"/></svg></button>
       </div>
     </div>
-    <div id="progress"></div>
   </header>
   <dialog aria-label="Jump to a section">
     <form method="dialog"><input type="search" placeholder="Find a section" aria-label="Find a section" autofocus><button>Close</button></form>
@@ -70,7 +69,7 @@
       <div class="wrap">
         <div class="intro">
           <h1>Precedent under<br> uncertain records</h1>
-          <p class="abstract">Two lawyers read five judgments. Each letter marks a fact one of them says was missing. How many facts must a new ruling cite to distinguish all five cases on both readings?</p>
+          <p class="abstract">Five plaintiffs lost on the same ground. In the first case, one lawyer says the plaintiff lacked B and the other says C. To distinguish that case on both readings, the court must cite both facts.</p>
           <div class="actions">
             <button id="pair" type="button" hidden>Set aside K1 and K2</button>
             <a href="#results">Read the proofs <span aria-hidden="true">↓</span></a>
@@ -156,7 +155,7 @@
               <g transform="translate(800 198)" color="var(--ink)"><circle r="24"/><text y="1">A</text></g>
             </g>
           </svg>
-          <div class="legend"><span class="first">Reader 1</span><span class="second">Reader 2</span></div>
+          <div class="legend"><span class="key-label">Missing facts</span><span class="first">Reader 1</span><span class="second">Reader 2</span></div>
         </div>
         <div class="verdict" hidden>
           <div class="answer" role="status" aria-atomic="true">
@@ -173,13 +172,9 @@
     <section id="workbench">
       <div class="wrap">
         <div class="head">
-          <p class="kicker"><span>01</span> Workbench</p>
-          <h2>The five cases</h2>
-          <a class="example-link" href="#example">One-case example</a>
-          <p>The same defense won all five cases. The new plaintiff faces that defense with all five facts, A through E. Each earlier plaintiff lacked one. In K1, one reader says B was missing and the other says C. To distinguish K1 on both readings, the court must cite B and C.</p>
-          <div>
-            <p>The last three plaintiffs all lacked A. Setting aside K3 and K4 saves nothing because K5 still requires A. Set aside K1 and K2 instead and A is all the ruling needs.</p>
-          </div>
+
+          <h2>Counting the facts</h2>
+          <p>The new plaintiff faces the same defense and has facts A through E. To distinguish each earlier case, cite the missing fact on each reading. A fact that covers several cases counts once.</p>
         </div>
 
         <div class="bench">
@@ -189,7 +184,7 @@
             <svg data-draw="cases-across" viewBox="0 0 640 100" preserveAspectRatio="none" aria-hidden="true"><g data-case="K1"><path class="first" d="M0 50C17 50 17 16 44 16L78 16C119 16 129 50 170 50"/><path class="second" d="M0 50C41 50 51 84 92 84L126 84C153 84 153 50 170 50"/></g><g data-case="K2"><path class="first" d="M170 50C187 50 187 16 214 16L248 16C289 16 299 50 340 50"/><path class="second" d="M170 50C211 50 221 84 262 84L296 84C323 84 323 50 340 50"/></g><path class="both" d="M-1202 50H2M168 50H172M338 50H592"/></svg>
             <svg data-draw="cases-down" viewBox="0 0 100 640" preserveAspectRatio="none" aria-hidden="true"><g data-case="K1"><path class="first" d="M50 0C50 17 16 17 16 44L16 78C16 119 50 129 50 170"/><path class="second" d="M50 0C50 41 84 51 84 92L84 126C84 153 50 153 50 170"/></g><g data-case="K2"><path class="first" d="M50 170C50 187 16 187 16 214L16 248C16 289 50 299 50 340"/><path class="second" d="M50 170C50 211 84 221 84 262L84 296C84 323 50 323 50 340"/></g><path class="both" d="M50 -52V2M50 168V172M50 338V592"/></svg>
             <table id="cases" role="table">
-              <caption>Case ID</caption>
+              <caption>Case</caption>
               <thead role="rowgroup">
                 <tr role="row"><th role="columnheader" scope="col">Case</th><th role="columnheader" scope="col">Reader 1</th><th role="columnheader" scope="col">Reader 2</th></tr>
               </thead>
@@ -224,17 +219,17 @@
             </table>
           </div>
         </div>
-        <p class="source">Lean verifies the minimum at each limit. It also checks what happens when you set aside K3 and K4. <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Examples.lean#L79-L98">See the five cases in Lean</a></p>
+        <p class="source">Setting aside K3 and K4 saves nothing because K5 still requires A. <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Examples.lean#L79-L98">Check the calculation in Lean</a> · <a href="#example">Notice and a receipt</a></p>
       </div>
     </section>
 
     <section id="example" class="story">
       <div class="wrap split">
         <div>
-          <p class="kicker">Worked example</p>
-          <h2>Notice or a receipt?</h2>
-          <p>A plaintiff lost. One lawyer says she gave notice but had no receipt. Another says she had a receipt but never gave notice. The new plaintiff faces the same defense and has both.</p>
-          <p>On the first reading, the receipt distinguishes the new case. On the second, notice does. To distinguish the case under both readings, the court must cite both facts.</p>
+
+          <h2>Notice and a receipt</h2>
+          <p>Two lawyers agree that the plaintiff lost because of a delay. One says she gave notice but had no receipt. The other says she had a receipt but never gave notice.</p>
+          <p>You face the same defense and have both. The receipt distinguishes your case on the first reading, notice on the second. An opinion in your favor that works either way has to cite both.</p>
         </div>
         <figure class="lawyers">
           <div>
@@ -243,7 +238,7 @@
             <p class="fact missing second"><small>Second lawyer</small>no notice</p>
           </div>
           <p class="opinion"><span class="fact cited first">receipt</span> <span class="fact cited second">notice</span></p>
-          <figcaption><a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Examples.lean#L24-L42">Checked in Lean</a></figcaption>
+          <figcaption><a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Examples.lean#L24-L42">See the example in Lean</a></figcaption>
         </figure>
       </div>
     </section>
@@ -252,16 +247,16 @@
       <span id="capstone"></span>
       <div class="wrap">
         <div class="head">
-          <p class="kicker"><span>02</span> Results</p>
+
           <h2>Theorems and proofs</h2>
-          <p>SeldenLean v0.4.0 formalizes Horty’s reason model in Lean 4. Each statement links to its proof.</p>
+          <p>SeldenLean v0.4.0 extends John Horty’s reason model to allow several readings of the same record.</p>
         </div>
 
         <div class="findings">
           <article class="split">
             <div>
               <h3>One precedent can require arbitrarily many facts</h3>
-              <p>For any positive number <i>n</i>, there is a precedent with <i>n</i> readings. One fact suffices on each reading alone. A ruling that works on all of them must cite <i>n</i> facts.</p>
+              <p>For any positive integer <i>n</i>, there is a precedent with <i>n</i> readings. One fact suffices on each reading alone. A ruling that works on all of them must cite <i>n</i> facts.</p>
               <ul class="refs">
                 <li><code>one_case</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean#L33-L43" aria-label="one_case, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Price.lean#L130-L169" aria-label="one_case, proof">proof</a></li>
               </ul>
@@ -274,7 +269,7 @@
 
           <article class="split">
             <div>
-              <h3>How much can setting a case aside save?</h3>
+              <h3>The cost of restoring a precedent</h3>
               <p>If every adverse precedent can be distinguished on each reading, restoring a case adds at most one fact per reading. The five cases reach that bound twice. Putting K2 back adds D and E. Putting K1 back adds B and C.</p>
               <ul class="refs">
                 <li><code>Record.restore</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean#L49-L54" aria-label="Record.restore, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/SetAside.lean#L86-L117" aria-label="Record.restore, proof">proof</a></li>
@@ -313,7 +308,7 @@
 
           <article class="split">
             <div>
-              <h3>When the readers agree on the plaintiff’s facts</h3>
+              <h3>Agreement on the plaintiff’s facts</h3>
               <p>Readers may disagree about why a plaintiff lost yet agree on every fact in the plaintiff’s favor. If they agree on those facts in each case and each adverse precedent can be distinguished on every reading, restoring a case adds at most one fact in total.</p>
               <ul class="refs">
                 <li><code>Record.restore_of_agree</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean#L56-L61" aria-label="Record.restore_of_agree, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/SetAside.lean#L131-L161" aria-label="Record.restore_of_agree, proof">proof</a></li>
@@ -328,7 +323,7 @@
           <article class="split">
             <div>
               <h3>A test case can rule out a later claim</h3>
-              <p>Either test case reveals which reading the court follows when it gives a single reason. After the first test, one fact wins the plaintiff’s later claim. The second test includes every fact the plaintiff could cite. Losing that test rules out the later claim.</p>
+              <p>If the court cites one fact, its reason for deciding either test reveals which reading it follows. After the first test the plaintiff can still win with one fact. The second adds notice and the receipt. A loss on those facts leaves the plaintiff no way to distinguish the later claim.</p>
               <ul class="refs">
                 <li><code>two_tests</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean#L83-L104" aria-label="two_tests, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/TestCase.lean#L160-L196" aria-label="two_tests, proof">proof</a></li>
                 <li><code>lost_test_binds</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean#L75-L81" aria-label="lost_test_binds, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/TestCase.lean#L29-L38" aria-label="lost_test_binds, proof">proof</a></li>
@@ -372,10 +367,9 @@
       <span id="article-6"></span>
       <div class="wrap">
         <div class="head">
-          <p class="kicker"><span>03</span> Article 6</p>
-          <h2>Eight judgments, 27 readers</h2>
-          <p>In a <a href="https://doi.org/10.1145/3594536.3595158">study published in 2023</a>, 27 people annotated judgments of the European Court of Human Rights on the right to a fair trial. All 27 read the same 8 judgments. On none of the 8 did everyone record the same facts, and one judgment came back in 18 different versions.</p>
-          <p>Readers disagreed about facts favoring the losing side in 44 of the 375 judgments that more than one person read. In the model, a new claim can then succeed on one reading and fail on another, whatever facts it cites.</p>
+
+          <h2>Article 6 judgments</h2>
+          <p>In a <a href="https://doi.org/10.1145/3594536.3595158">2023 study</a>, 27 people annotated judgments of the European Court of Human Rights on the right to a fair trial. All 27 read the same 8 judgments. On none of the 8 did everyone record the same facts, and one judgment came back in 18 different versions.</p>
         </div>
 
         <figure class="reader-chart">
@@ -383,13 +377,17 @@
             <ol id="versions" aria-hidden="true"><li>2 <span>versions</span></li><li>5</li><li>9</li><li>9</li><li>9</li><li>10</li><li>16</li><li>18 <span>versions</span></li></ol>
             <svg data-draw="readers" viewBox="0 0 1400 470" preserveAspectRatio="none" aria-hidden="true"><path class="case" d="M161 -90V104M319 -90V170M477 -90V258M635 -90V258M793 -90V258M951 -90V280M1109 -90V411M1267 -90V455"/><g class="people"><path d="M-10 57.6H48C100 57.6 100 75.5 153 75.5H169C240 75.5 240 59.0 311 59.0H327C398 59.0 398 32.3 469 32.3H485C556 32.3 556 95.3 627 95.3H643C714 95.3 714 112.4 785 112.4H801C872 112.4 872 129.5 943 129.5H959C1030 129.5 1030 83.3 1101 83.3H1117C1188 83.3 1188 85.7 1259 85.7H1275H1410" stroke="#b4d3ed"/><path d="M-10 45.6H48C100 45.6 100 63.5 153 63.5H169C240 63.5 240 90.2 311 90.2H327H469H485C556 90.2 556 141.2 627 141.2H643C714 141.2 714 158.3 785 158.3H801C872 158.3 872 224.0 943 224.0H959C1030 224.0 1030 265.4 1101 265.4H1117H1259H1275H1410" stroke="#e7e3d9"/><path d="M-10 28.8H48C100 28.8 100 46.7 153 46.7H169C240 46.7 240 71.0 311 71.0H327C398 71.0 398 66.2 469 66.2H485C556 66.2 556 90.5 627 90.5H643C714 90.5 714 107.6 785 107.6H801C872 107.6 872 80.9 943 80.9H959C1030 80.9 1030 56.6 1101 56.6H1117C1188 56.6 1188 10.4 1259 10.4H1275H1410" stroke="#9bc6eb"/><path d="M-10 40.8H48C100 40.8 100 58.7 153 58.7H169C240 58.7 240 83.0 311 83.0H327H469H485C556 83.0 556 109.7 627 109.7H643C714 109.7 714 160.7 785 160.7H801C872 160.7 872 236.0 943 236.0H959C1030 236.0 1030 347.9 1101 347.9H1117C1188 347.9 1188 345.5 1259 345.5H1275H1410" stroke="#e9d0a8"/><path d="M-10 48.0H48C100 48.0 100 65.9 153 65.9H169C240 65.9 240 87.8 311 87.8H327C398 87.8 398 85.4 469 85.4H485C556 85.4 556 116.9 627 116.9H643C714 116.9 714 214.1 785 214.1H801C872 214.1 872 243.2 943 243.2H959C1030 243.2 1030 398.9 1101 398.9H1117C1188 398.9 1188 442.7 1259 442.7H1275H1410" stroke="#ebc487"/><path d="M-10 69.6H48C100 69.6 100 87.5 153 87.5H169C240 87.5 240 131.3 311 131.3H327C398 131.3 398 121.7 469 121.7H485C556 121.7 556 83.3 627 83.3H643C714 83.3 714 34.7 785 34.7H801C872 34.7 872 32.3 943 32.3H959H1101H1117C1188 32.3 1188 34.7 1259 34.7H1275H1410" stroke="#a1c9ec"/><path d="M-10 19.2H48C100 19.2 100 37.1 153 37.1H169C240 37.1 240 34.7 311 34.7H327C398 34.7 398 75.8 469 75.8H485C556 75.8 556 88.1 627 88.1H643C714 88.1 714 83.3 785 83.3H801C872 83.3 872 212.0 943 212.0H959C1030 212.0 1030 209.6 1101 209.6H1117C1188 209.6 1188 163.4 1259 163.4H1275H1410" stroke="#d3e3f0"/><path d="M-10 60.0H48C100 60.0 100 77.9 153 77.9H169C240 77.9 240 99.8 311 99.8H327C398 99.8 398 124.1 469 124.1H485C556 124.1 556 114.5 627 114.5H643C714 114.5 714 189.8 785 189.8H801C872 189.8 872 226.4 943 226.4H959C1030 226.4 1030 267.8 1101 267.8H1117C1188 267.8 1188 289.7 1259 289.7H1275H1410" stroke="#e8e0d0"/><path d="M-10 31.2H48C100 31.2 100 49.1 153 49.1H169C240 49.1 240 73.4 311 73.4H327H469H485C556 73.4 556 102.5 627 102.5H643C714 102.5 714 126.8 785 126.8H801C872 126.8 872 231.2 943 231.2H959C1030 231.2 1030 321.2 1101 321.2H1117C1188 321.2 1188 318.8 1259 318.8H1275H1410" stroke="#e9d6b8"/><path d="M-10 16.8H48C100 16.8 100 34.7 153 34.7H169C240 34.7 240 10.4 311 10.4H327C398 10.4 398 68.6 469 68.6H485C556 68.6 556 97.7 627 97.7H643C714 97.7 714 119.6 785 119.6H801C872 119.6 872 209.6 943 209.6H959C1030 209.6 1030 161.0 1101 161.0H1117C1188 161.0 1188 139.1 1259 139.1H1275H1410" stroke="#cddfef"/><path d="M-10 26.4H48C100 26.4 100 44.3 153 44.3H169C240 44.3 240 66.2 311 66.2H327C398 66.2 398 61.4 469 61.4H485C556 61.4 556 56.6 627 56.6H643C714 56.6 714 114.8 785 114.8H801C872 114.8 872 178.1 943 178.1H959C1030 178.1 1030 272.6 1101 272.6H1117C1188 272.6 1188 343.1 1259 343.1H1275H1410" stroke="#e9d3b0"/><path d="M-10 14.4H48C100 14.4 100 32.3 153 32.3H169C240 32.3 240 8.0 311 8.0H327H469H485C556 8.0 556 85.7 627 85.7H643C714 85.7 714 59.0 785 59.0H801C872 59.0 872 153.8 943 153.8H959C1030 153.8 1030 185.3 1101 185.3H1117C1188 185.3 1188 212.0 1259 212.0H1275H1410" stroke="#e0e9f1"/><path d="M-10 33.6H48C100 33.6 100 51.5 153 51.5H169C240 51.5 240 78.2 311 78.2H327H469H485C556 78.2 556 104.9 627 104.9H643C714 104.9 714 153.5 785 153.5H801C872 153.5 872 204.8 943 204.8H959C1030 204.8 1030 134.3 1101 134.3H1117C1188 134.3 1188 136.7 1259 136.7H1275H1410" stroke="#c7dcef"/><path d="M-10 50.4H48C100 50.4 100 68.3 153 68.3H169C240 68.3 240 92.6 311 92.6H327C398 92.6 398 95.0 469 95.0H485C556 95.0 556 192.2 627 192.2H643C714 192.2 714 187.4 785 187.4H801C872 187.4 872 221.6 943 221.6H959C1030 221.6 1030 263.0 1101 263.0H1117C1188 263.0 1188 241.1 1259 241.1H1275H1410" stroke="#e7e6e1"/><path d="M-10 36.0H48C100 36.0 100 53.9 153 53.9H169C240 53.9 240 75.8 311 75.8H327C398 75.8 398 71.0 469 71.0H485C556 71.0 556 100.1 627 100.1H643C714 100.1 714 122.0 785 122.0H801C872 122.0 872 219.2 943 219.2H959C1030 219.2 1030 270.2 1101 270.2H1117C1188 270.2 1188 314.0 1259 314.0H1275H1410" stroke="#e8ddc8"/><path d="M-10 72.0H48C100 72.0 100 89.9 153 89.9H169C240 89.9 240 155.6 311 155.6H327C398 155.6 398 148.4 469 148.4H485C556 148.4 556 92.9 627 92.9H643C714 92.9 714 110.0 785 110.0H801C872 110.0 872 105.2 943 105.2H959C1030 105.2 1030 59.0 1101 59.0H1117H1259H1275H1410" stroke="#a8ccec"/><path d="M-10 52.8H48C100 52.8 100 70.7 153 70.7H169C240 70.7 240 95.0 311 95.0H327C398 95.0 398 97.4 469 97.4H485C556 97.4 556 216.5 627 216.5H643C714 216.5 714 240.8 785 240.8H801C872 240.8 872 238.4 943 238.4H959C1030 238.4 1030 372.2 1101 372.2H1117C1188 372.2 1188 394.1 1259 394.1H1275H1410" stroke="#eaca97"/><path d="M-10 12.0H48C100 12.0 100 8.0 153 8.0H169C240 8.0 240 68.6 311 68.6H327C398 68.6 398 63.8 469 63.8H485C556 63.8 556 80.9 627 80.9H643C714 80.9 714 8.0 785 8.0H801H943H959H1101H1117H1259H1275H1410" stroke="#95c3eb"/><path d="M-10 67.2H48C100 67.2 100 85.1 153 85.1H169C240 85.1 240 107.0 311 107.0H327C398 107.0 398 245.6 469 245.6H485H627H643H785H801C872 245.6 872 267.5 943 267.5H959C1030 267.5 1030 233.9 1101 233.9H1117C1188 233.9 1188 187.7 1259 187.7H1275H1410" stroke="#dae6f0"/><path d="M-10 55.2H48C100 55.2 100 73.1 153 73.1H169C240 73.1 240 97.4 311 97.4H327C398 97.4 398 92.6 469 92.6H485C556 92.6 556 165.5 627 165.5H643C714 165.5 714 124.4 785 124.4H801C872 124.4 872 216.8 943 216.8H959C1030 216.8 1030 260.6 1101 260.6H1117C1188 260.6 1188 216.8 1259 216.8H1275H1410" stroke="#e6e9e9"/><path d="M-10 43.2H48C100 43.2 100 61.1 153 61.1H169C240 61.1 240 85.4 311 85.4H327C398 85.4 398 87.8 469 87.8H485C556 87.8 556 112.1 627 112.1H643C714 112.1 714 185.0 785 185.0H801C872 185.0 872 207.2 943 207.2H959C1030 207.2 1030 158.6 1101 158.6H1117C1188 158.6 1188 88.1 1259 88.1H1275H1410" stroke="#bad6ee"/><path d="M-10 21.6H48C100 21.6 100 39.5 153 39.5H169C240 39.5 240 63.8 311 63.8H327C398 63.8 398 59.0 469 59.0H485C556 59.0 556 32.3 627 32.3H643C714 32.3 714 117.2 785 117.2H801C872 117.2 872 202.4 943 202.4H959C1030 202.4 1030 107.6 1101 107.6H1117C1188 107.6 1188 61.4 1259 61.4H1275H1410" stroke="#aed0ed"/><path d="M-10 24.0H48C100 24.0 100 41.9 153 41.9H169C240 41.9 240 61.4 311 61.4H327C398 61.4 398 56.6 469 56.6H485C556 56.6 556 8.0 627 8.0H643C714 8.0 714 10.4 785 10.4H801C872 10.4 872 56.6 943 56.6H959C1030 56.6 1030 131.9 1101 131.9H1117C1188 131.9 1188 112.4 1259 112.4H1275H1410" stroke="#c1d9ee"/><path d="M-10 62.4H48C100 62.4 100 80.3 153 80.3H169C240 80.3 240 102.2 311 102.2H327C398 102.2 398 197.0 469 197.0H485C556 197.0 556 240.8 627 240.8H643C714 240.8 714 129.2 785 129.2H801C872 129.2 872 233.6 943 233.6H959C1030 233.6 1030 323.6 1101 323.6H1117C1188 323.6 1188 369.8 1259 369.8H1275H1410" stroke="#eacd9f"/><path d="M-10 74.4H48C100 74.4 100 92.3 153 92.3H169C240 92.3 240 158.0 311 158.0H327C398 158.0 398 172.7 469 172.7H485C556 172.7 556 167.9 627 167.9H643C714 167.9 714 243.2 785 243.2H801C872 243.2 872 240.8 943 240.8H959C1030 240.8 1030 374.6 1101 374.6H1117C1188 374.6 1188 418.4 1259 418.4H1275H1410" stroke="#ebc78f"/><path d="M-10 64.8H48C100 64.8 100 82.7 153 82.7H169C240 82.7 240 104.6 311 104.6H327C398 104.6 398 221.3 469 221.3H485C556 221.3 556 243.2 627 243.2H643C714 243.2 714 238.4 785 238.4H801C872 238.4 872 214.4 943 214.4H959C1030 214.4 1030 236.3 1101 236.3H1117C1188 236.3 1188 214.4 1259 214.4H1275H1410" stroke="#e6ecf1"/><path d="M-10 38.4H48C100 38.4 100 56.3 153 56.3H169C240 56.3 240 80.6 311 80.6H327H469H485C556 80.6 556 107.3 627 107.3H643C714 107.3 714 155.9 785 155.9H801C872 155.9 872 228.8 943 228.8H959C1030 228.8 1030 296.9 1101 296.9H1117C1188 296.9 1188 316.4 1259 316.4H1275H1410" stroke="#e8dac0"/></g><path class="marks" d="M161 6.0V10.0M161 30.3V94.3M319 6.0V12.4M319 32.7V36.7M319 57.0V109.0M319 129.3V133.3M319 153.6V160.0M477 6.0V10.0M477 30.3V34.3M477 54.6V99.4M477 119.7V126.1M477 146.4V150.4M477 170.7V174.7M477 195.0V199.0M477 219.3V223.3M477 243.6V247.6M635 6.0V10.0M635 30.3V34.3M635 54.6V58.6M635 78.9V118.9M635 139.2V143.2M635 163.5V169.9M635 190.2V194.2M635 214.5V218.5M635 238.8V247.6M793 6.0V12.4M793 32.7V36.7M793 57.0V61.0M793 81.3V85.3M793 105.6V131.2M793 151.5V162.7M793 183.0V191.8M793 212.1V216.1M793 236.4V247.6M951 6.0V10.0M951 30.3V34.3M951 54.6V58.6M951 78.9V82.9M951 103.2V107.2M951 127.5V131.5M951 151.8V155.8M951 176.1V180.1M951 200.4V245.2M951 265.5V269.5M1109 6.0V10.0M1109 30.3V34.3M1109 54.6V61.0M1109 81.3V85.3M1109 105.6V109.6M1109 129.9V136.3M1109 156.6V163.0M1109 183.3V187.3M1109 207.6V211.6M1109 231.9V238.3M1109 258.6V274.6M1109 294.9V298.9M1109 319.2V325.6M1109 345.9V349.9M1109 370.2V376.6M1109 396.9V400.9M1267 6.0V12.4M1267 32.7V36.7M1267 57.0V63.4M1267 83.7V90.1M1267 110.4V114.4M1267 134.7V141.1M1267 161.4V165.4M1267 185.7V189.7M1267 210.0V218.8M1267 239.1V243.1M1267 263.4V267.4M1267 287.7V291.7M1267 312.0V320.8M1267 341.1V347.5M1267 367.8V371.8M1267 392.1V396.1M1267 416.4V420.4M1267 440.7V444.7"/></svg>
           </div>
-          <figcaption><p>27 people read the same 8 judgments. Each line is one person, and lines run together where people recorded the same facts.</p></figcaption>
+          <figcaption><p><span class="for-readers">27 people read the same 8 judgments. </span>Each line is one person. Lines meet where readers recorded the same facts. The numbers count distinct accounts of each judgment.</p></figcaption>
         </figure>
+        <div class="split comparison">
+          <h3>Facts favoring the losing side</h3>
+          <p>Readers disagreed about facts favoring the losing side in 44 of the 375 judgments that more than one person read. In each of those 44, the model admits a new claim that succeeds on one reading and fails on another.</p>
+        </div>
         <figure class="judgments">
           <svg data-draw="judgments" viewBox="0 0 407 100" preserveAspectRatio="none" aria-hidden="true"><path class="same" d="M0.5 0V100M1.5 0V100M2.5 0V100M3.5 0V100M4.5 0V100M5.5 0V100M6.5 0V100M7.5 0V100M8.5 0V100M9.5 0V100M10.5 0V100M11.5 0V100M12.5 0V100M13.5 0V100M14.5 0V100M15.5 0V100M16.5 0V100M17.5 0V100M18.5 0V100M19.5 0V100M20.5 0V100M21.5 0V100M22.5 0V100M23.5 0V100M24.5 0V100M25.5 0V100M26.5 0V100M27.5 0V100M28.5 0V100M29.5 0V100M30.5 0V100M31.5 0V100M32.5 0V100M33.5 0V100M34.5 0V100M35.5 0V100M36.5 0V100M37.5 0V100M38.5 0V100M39.5 0V100M40.5 0V100M41.5 0V100M42.5 0V100M43.5 0V100M44.5 0V100M45.5 0V100M46.5 0V100M47.5 0V100M48.5 0V100M49.5 0V100M50.5 0V100M51.5 0V100M52.5 0V100M53.5 0V100M54.5 0V100M55.5 0V100M56.5 0V100M57.5 0V100M58.5 0V100M59.5 0V100M60.5 0V100M61.5 0V100M62.5 0V100M63.5 0V100"/><path class="winner" d="M80.5 0V100M81.5 0V100M82.5 0V100M83.5 0V100M84.5 0V100M85.5 0V100M86.5 0V100M87.5 0V100M88.5 0V100M89.5 0V100M90.5 0V100M91.5 0V100M92.5 0V100M93.5 0V100M94.5 0V100M95.5 0V100M96.5 0V100M97.5 0V100M98.5 0V100M99.5 0V100M100.5 0V100M101.5 0V100M102.5 0V100M103.5 0V100M104.5 0V100M105.5 0V100M106.5 0V100M107.5 0V100M108.5 0V100M109.5 0V100M110.5 0V100M111.5 0V100M112.5 0V100M113.5 0V100M114.5 0V100M115.5 0V100M116.5 0V100M117.5 0V100M118.5 0V100M119.5 0V100M120.5 0V100M121.5 0V100M122.5 0V100M123.5 0V100M124.5 0V100M125.5 0V100M126.5 0V100M127.5 0V100M128.5 0V100M129.5 0V100M130.5 0V100M131.5 0V100M132.5 0V100M133.5 0V100M134.5 0V100M135.5 0V100M136.5 0V100M137.5 0V100M138.5 0V100M139.5 0V100M140.5 0V100M141.5 0V100M142.5 0V100M143.5 0V100M144.5 0V100M145.5 0V100M146.5 0V100M147.5 0V100M148.5 0V100M149.5 0V100M150.5 0V100M151.5 0V100M152.5 0V100M153.5 0V100M154.5 0V100M155.5 0V100M156.5 0V100M157.5 0V100M158.5 0V100M159.5 0V100M160.5 0V100M161.5 0V100M162.5 0V100M163.5 0V100M164.5 0V100M165.5 0V100M166.5 0V100M167.5 0V100M168.5 0V100M169.5 0V100M170.5 0V100M171.5 0V100M172.5 0V100M173.5 0V100M174.5 0V100M175.5 0V100M176.5 0V100M177.5 0V100M178.5 0V100M179.5 0V100M180.5 0V100M181.5 0V100M182.5 0V100M183.5 0V100M184.5 0V100M185.5 0V100M186.5 0V100M187.5 0V100M188.5 0V100M189.5 0V100M190.5 0V100M191.5 0V100M192.5 0V100M193.5 0V100M194.5 0V100M195.5 0V100M196.5 0V100M197.5 0V100M198.5 0V100M199.5 0V100M200.5 0V100M201.5 0V100M202.5 0V100M203.5 0V100M204.5 0V100M205.5 0V100M206.5 0V100M207.5 0V100M208.5 0V100M209.5 0V100M210.5 0V100M211.5 0V100M212.5 0V100M213.5 0V100M214.5 0V100M215.5 0V100M216.5 0V100M217.5 0V100M218.5 0V100M219.5 0V100M220.5 0V100M221.5 0V100M222.5 0V100M223.5 0V100M224.5 0V100M225.5 0V100M226.5 0V100M227.5 0V100M228.5 0V100M229.5 0V100M230.5 0V100M231.5 0V100M232.5 0V100M233.5 0V100M234.5 0V100M235.5 0V100M236.5 0V100M237.5 0V100M238.5 0V100M239.5 0V100M240.5 0V100M241.5 0V100M242.5 0V100M243.5 0V100M244.5 0V100M245.5 0V100M246.5 0V100M247.5 0V100M248.5 0V100M249.5 0V100M250.5 0V100M251.5 0V100M252.5 0V100M253.5 0V100M254.5 0V100M255.5 0V100M256.5 0V100M257.5 0V100M258.5 0V100M259.5 0V100M260.5 0V100M261.5 0V100M262.5 0V100M263.5 0V100M264.5 0V100M265.5 0V100M266.5 0V100M267.5 0V100M268.5 0V100M269.5 0V100M270.5 0V100M271.5 0V100M272.5 0V100M273.5 0V100M274.5 0V100M275.5 0V100M276.5 0V100M277.5 0V100M278.5 0V100M279.5 0V100M280.5 0V100M281.5 0V100M282.5 0V100M283.5 0V100M284.5 0V100M285.5 0V100M286.5 0V100M287.5 0V100M288.5 0V100M289.5 0V100M290.5 0V100M291.5 0V100M292.5 0V100M293.5 0V100M294.5 0V100M295.5 0V100M296.5 0V100M297.5 0V100M298.5 0V100M299.5 0V100M300.5 0V100M301.5 0V100M302.5 0V100M303.5 0V100M304.5 0V100M305.5 0V100M306.5 0V100M307.5 0V100M308.5 0V100M309.5 0V100M310.5 0V100M311.5 0V100M312.5 0V100M313.5 0V100M314.5 0V100M315.5 0V100M316.5 0V100M317.5 0V100M318.5 0V100M319.5 0V100M320.5 0V100M321.5 0V100M322.5 0V100M323.5 0V100M324.5 0V100M325.5 0V100M326.5 0V100M327.5 0V100M328.5 0V100M329.5 0V100M330.5 0V100M331.5 0V100M332.5 0V100M333.5 0V100M334.5 0V100M335.5 0V100M336.5 0V100M337.5 0V100M338.5 0V100M339.5 0V100M340.5 0V100M341.5 0V100M342.5 0V100M343.5 0V100M344.5 0V100M345.5 0V100M346.5 0V100"/><path class="loser" d="M363.5 0V100M364.5 0V100M365.5 0V100M366.5 0V100M367.5 0V100M368.5 0V100M369.5 0V100M370.5 0V100M371.5 0V100M372.5 0V100M373.5 0V100M374.5 0V100M375.5 0V100M376.5 0V100M377.5 0V100M378.5 0V100M379.5 0V100M380.5 0V100M381.5 0V100M382.5 0V100M383.5 0V100M384.5 0V100M385.5 0V100M386.5 0V100M387.5 0V100M388.5 0V100M389.5 0V100M390.5 0V100M391.5 0V100M392.5 0V100M393.5 0V100M394.5 0V100M395.5 0V100M396.5 0V100M397.5 0V100M398.5 0V100M399.5 0V100M400.5 0V100M401.5 0V100M402.5 0V100M403.5 0V100M404.5 0V100M405.5 0V100M406.5 0V100"/></svg>
           <figcaption style="--parts: 64fr 16fr 267fr 16fr 44fr">
-            <p><b>64</b> identical fact records</p>
-            <p><b>267</b> disagreement only about the winner’s facts</p>
+            <p><b>64</b> same facts</p>
+            <p><b>267</b> disagreement on the winner’s facts alone</p>
             <p><b>44</b> disagreement about the loser’s facts</p>
           </figcaption>
         </figure>
@@ -407,10 +405,12 @@
     <section id="transfer-audit">
       <div class="wrap split">
         <div>
-          <p class="kicker"><span>04</span> Transfer audit</p>
-          <h2>The export fails at step two</h2>
-          <p>In this example, both Compliance readings approve an export plan. Both Security readings reject it at the second step. Every one-step plan approved by Compliance still passes under all four readings. The audit identifies the failing branch. <a href="https://github.com/vinicius-pi/selden-transfer-audit/blob/451f7fa4a0066ccdfda30308a43ebb329b3d507e/lean/ExportFixture.lean#L76-L81">A kernel-checked theorem</a> confirms this result.</p>
-          <p class="source">The program is <a href="https://github.com/vinicius-pi/selden-transfer-audit">selden-transfer-audit</a>, built on SeldenLean 0.3.0.</p>
+
+          <h2>A two-step export</h2>
+          <p>In this example, a team inspects a report. If it contains only aggregate figures, the team exports it. If it identifies customers, the team redacts their personal data.</p>
+          <p>Both Compliance readings approve the plan. Both Security readings reject it at the second step. In the <a href="https://github.com/vinicius-pi/selden-transfer-audit/blob/451f7fa4a0066ccdfda30308a43ebb329b3d507e/evidence/agent.receipt.json">first failing branch</a>, the plan expects a signed release certificate and gets an export manifest instead.</p>
+          <p>Every one-step plan approved by Compliance still passes under all four readings. <a href="https://github.com/vinicius-pi/selden-transfer-audit/blob/451f7fa4a0066ccdfda30308a43ebb329b3d507e/lean/ExportFixture.lean#L76-L81">Lean proof of both results</a>.</p>
+          <p class="source"><a href="https://github.com/vinicius-pi/selden-transfer-audit">Transfer audit</a> · SeldenLean 0.3.0</p>
         </div>
         <figure class="plan" aria-hidden="true">
           <p>Compliance</p>
@@ -429,22 +429,23 @@
       <span id="topology"></span>
       <div class="wrap split">
         <div>
-          <p class="kicker"><span>05</span> Reproduce</p>
-          <h2>Reproduce the results</h2>
-          <p>Install <a href="https://lean-lang.org/install/">Lean</a> and run the commands in order. The toolchain file selects the Lean version. The comparator requires Linux and bubblewrap. The Article 6 analysis uses Python 3.9 or later.</p>
-          <p>To review the model, read the definitions in <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Basic.lean">Selden/Basic.lean</a> and the eight statements in <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean">Challenge.lean</a>, about 220 lines in all. The comparator matches the proofs to those statements and runs six proof checkers. <a href="https://github.com/vinicius-pi/SeldenLean/commit/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/checks">It passed on this version</a>.</p>
+
+          <h2>Run the checks</h2>
+          <p>Install <a href="https://lean-lang.org/install/">Lean</a> and Python 3.9 or later. The repository pins the Lean version. The comparator requires Linux and bubblewrap.</p>
+          <p><code>lake test</code> checks that the library’s proofs use neither <code>sorry</code> nor the axiom of choice. <code>lake exe selden</code> prints both worked examples.</p>
+          <p>To review the model, read the definitions in <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Basic.lean">Selden/Basic.lean</a> and the eight statements in <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean">Challenge.lean</a>, about 220 lines in all. The comparator matches the proofs to those statements and runs six proof checkers. <a href="https://github.com/vinicius-pi/SeldenLean/commit/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/checks">View the check results</a>.</p>
         </div>
         <div class="commands">
-          <div class="bench-bar"><span>Terminal · SeldenLean 002e97a</span><button type="button" id="copy" hidden>Copy</button></div>
+          <div class="bench-bar"><span>SeldenLean 002e97a</span><button type="button" id="copy" hidden>Copy</button></div>
           <pre tabindex="0" aria-label="Commands"><code>git clone https://github.com/vinicius-pi/SeldenLean
 cd SeldenLean
 git checkout 002e97ae35bd6db4ebab7b16c1fb49e59ed0644c
 
-lake build                    <span># the proofs</span>
-lake test                     <span># no sorry, no axiom of choice</span>
-lake exe selden               <span># the prices above</span>
-lake comparator --paranoid    <span># check the statements and proofs</span>
-python3 data/article6.py      <span># the 27 readers</span></code></pre>
+lake build
+lake test
+lake exe selden
+lake comparator --paranoid
+python3 data/article6.py</code></pre>
         </div>
       </div>
     </section>
@@ -454,7 +455,10 @@ python3 data/article6.py      <span># the 27 readers</span></code></pre>
     <div class="wrap">
       <p>Vinícius M. Pimenta · <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/docs/research-metadata.yaml#L29-L42">AI contributions</a></p>
       <p><a href="mailto:vinicius@seldenlean.tech">vinicius@seldenlean.tech</a> for proof questions<br><a href="mailto:research@seldenlean.tech">research@seldenlean.tech</a> for research inquiries</p>
-      <p><a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/CITATION.cff">How to cite</a> · <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/LICENSE">Apache 2.0</a> · <a href="https://github.com/vinicius-pi/SeldenLean/tree/v0.3.1">Earlier versions</a> · <a href="https://github.com/vinicius-pi/seldenlean.tech">Site source</a></p>
+      <p><a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/CITATION.cff">How to cite</a>
+        <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/LICENSE">Apache 2.0</a>
+        <a href="https://github.com/vinicius-pi/SeldenLean/tree/v0.3.1">Earlier versions</a>
+        <a href="https://github.com/vinicius-pi/seldenlean.tech">Site source</a></p>
     </div>
   </footer>
 </body>

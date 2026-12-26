@@ -10,7 +10,7 @@
 
   function filter() {
     const query = input.value.trim().toLowerCase();
-    for (const link of list.children) link.hidden = !link.textContent.toLowerCase().includes(query);
+    for (const link of list.children) link.hidden = !link.dataset.search.includes(query);
     dialog.querySelector('p').hidden = !!list.querySelector('a:not([hidden])');
   }
 
@@ -27,8 +27,9 @@
       const link = document.createElement('a');
       const section = links.find(item => item.hash === '#' + id);
       link.href = '#' + id;
-      link.textContent = section ? section.textContent.slice(3) + ' · ' : '';
-      link.textContent += target.querySelector('h2')?.textContent || (id === 'top' ? 'SeldenLean' : 'Contact and credits');
+      const heading = target.querySelector('h2')?.textContent;
+      link.textContent = section?.textContent || heading || (id === 'top' ? 'SeldenLean' : 'Contact and credits');
+      link.dataset.search = [id, link.textContent, heading].join(' ').toLowerCase();
       link.addEventListener('click', () => dialog.close());
       list.append(link);
     }
@@ -81,10 +82,7 @@
   expand.className = 'expand';
   const choices = articles.map((article, i) => {
     const choice = document.createElement('button');
-    const refs = document.createElement('code');
-    refs.textContent = [...article.querySelectorAll('code')].filter(el => el.closest('.refs')).map(el => el.textContent).join(' · ');
     choice.textContent = article.querySelector('h3').textContent;
-    choice.append(refs);
     article.id = 'finding-' + (i + 1);
     choice.setAttribute('aria-controls', article.id);
     choice.addEventListener('click', () => select(i));
@@ -126,15 +124,15 @@
     reveal.observe(chart);
   }
 
-  const progress = find('#progress');
   function track() {
-    const range = document.documentElement.scrollHeight - innerHeight;
-    const current = sections.findLastIndex(section => section.getBoundingClientRect().top <= 90);
+    const threshold = find('header').offsetHeight + 24;
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+    const current = atEnd ? sections.length - 1 :
+      sections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
     links.forEach((link, i) => {
       if (current === i) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-    progress.style.transform = 'scaleX(' + (range > 0 ? scrollY / range : 0) + ')';
   }
   addEventListener('scroll', track, { passive: true });
   addEventListener('resize', track);
