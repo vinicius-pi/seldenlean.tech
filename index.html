@@ -8,7 +8,7 @@
   <meta name="referrer" content="no-referrer">
 
   <title>SeldenLean · Precedent under uncertain records</title>
-  <meta name="description" content="Two lawyers read the same old case and disagree about its facts. An opinion that has to hold up on both accounts can cost more. SeldenLean proves how much, in Lean 4.">
+  <meta name="description" content="SeldenLean uses Lean 4 to prove how many facts a ruling may need to cite when readers disagree about a precedent.">
   <meta name="author" content="Vinícius M. Pimenta">
   <link rel="canonical" href="https://seldenlean.tech/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -17,11 +17,11 @@
   <meta property="og:site_name" content="SeldenLean">
   <meta property="og:url" content="https://seldenlean.tech/">
   <meta property="og:title" content="SeldenLean · Precedent under uncertain records">
-  <meta property="og:description" content="Two lawyers read the same old case and disagree about its facts. What does it cost an opinion to hold up on both accounts?">
+  <meta property="og:description" content="Two readings of five precedents. Which two cases can you set aside so that a single fact answers both readings?">
   <meta property="og:image" content="https://seldenlean.tech/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Precedent under uncertain records. Two readings of five cases converge on a single ruling.">
+  <meta property="og:image:alt" content="Precedent under uncertain records. Two readers disagree on cases K1 and K2 and agree on K3, K4 and K5.">
   <meta name="twitter:card" content="summary_large_image">
 
   <meta name="citation_title" content="SeldenLean · Precedent under uncertain records">
@@ -41,7 +41,10 @@
 
   <header>
     <div class="wrap">
-      <a class="wordmark" href="#top">SeldenLean</a>
+      <a class="wordmark" href="#top">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M34 2H12a9 9 0 0 0 0 18h9a1.5 1.5 0 0 1 0 3H10l-4 4h15a5.5 5.5 0 0 0 5.43-6.37A5 5 0 0 1 24 30H6l-4 4h22a9 9 0 0 0 0-18h-9a1.5 1.5 0 0 1 0-3h11l4-4H15a5.5 5.5 0 0 0-5.43 6.37A5 5 0 0 1 12 6h18Z"/></svg>
+        SeldenLean
+      </a>
       <nav aria-label="Sections">
         <a href="#workbench"><span>01</span> Workbench</a>
         <a href="#results"><span>02</span> Results</a>
@@ -67,48 +70,49 @@
   <main id="content">
     <section class="hero" id="top">
       <div class="wrap">
-        <svg class="lattice" viewBox="0 0 730 490" aria-hidden="true">
-          <path class="frame" d="M55 44L226 20 391 32 543 61 613 123 655 257 615 462 444 407 304 374 160 254 193 90 226 20 300 62 391 32 412 90 543 61 513 143 613 123 604 206M262 241L304 374 380 258 444 407 489 296 615 462 584 329M300 62L489 296M262 241L513 143"/>
-          <g class="routes">
-            <path class="pair" d="M193 90L160 254"/>
-            <path class="pair" d="M300 62L262 241"/>
-            <path class="pair" d="M412 90L380 258"/>
-            <path class="pair" d="M513 143L489 296"/>
-            <path class="pair" d="M604 206L584 329"/>
-            <path d="M193 90 L300 62 L412 90 L513 143 L604 206 L655 257"/>
-            <path class="pulse pulse-0" d="M193 90 L300 62 L412 90 L513 143 L604 206 L655 257" pathLength="100"/>
-            <g transform="translate(193 90)"><circle r="4.4"/><circle r="1.6" class="core"/><text y="-14">K1:B</text></g>
-            <g transform="translate(300 62)"><circle r="4.4"/><circle r="1.6" class="core"/><text y="-14">K2:D</text></g>
-            <g transform="translate(412 90)"><circle r="4.4"/><circle r="1.6" class="core"/><text y="-14">K3:A</text></g>
-            <g transform="translate(513 143)"><circle r="4.4"/><circle r="1.6" class="core"/><text y="-14">K4:A</text></g>
-            <g transform="translate(604 206)"><circle r="4.4"/><circle r="1.6" class="core"/><text y="-14">K5:A</text></g>
-            <path d="M160 254 L262 241 L380 258 L489 296 L584 329 L655 257"/>
-            <path class="pulse pulse-1" d="M160 254 L262 241 L380 258 L489 296 L584 329 L655 257" pathLength="100"/>
-            <g transform="translate(160 254)"><circle r="4.4"/><circle r="1.6" class="core"/><text y="19">K1:C</text></g>
-            <g transform="translate(262 241)"><circle r="4.4"/><circle r="1.6" class="core"/><text y="19">K2:E</text></g>
-            <g transform="translate(380 258)"><circle r="4.4"/><circle r="1.6" class="core"/><text y="19">K3:A</text></g>
-            <g transform="translate(489 296)"><circle r="4.4"/><circle r="1.6" class="core"/><text y="19">K4:A</text></g>
-            <g transform="translate(584 329)"><circle r="4.4"/><circle r="1.6" class="core"/><text y="19">K5:A</text></g>
-            <g transform="translate(655 257)"><circle r="7"/><circle r="2.5" class="core"/></g>
+        <svg class="lattice" viewBox="0 0 760 330" role="img" aria-labelledby="readings-title">
+          <title id="readings-title">Missing facts by case. The readers disagree on K1 and K2. Both say A was missing in K3, K4 and K5.</title>
+          <g class="guides">
+            <path d="M168 58V282M308 58V282M448 58V282M588 58V282M728 58V282"/>
           </g>
-          <text class="start" x="178" y="94">R1 // READING ALPHA</text>
-          <text class="start" x="145" y="258">R2 // READING BETA</text>
-          <text class="end" x="640" y="261">RULING</text>
+          <g class="labels">
+            <text class="key" x="0" y="36">Missing facts</text>
+            <text x="168" y="36">K1</text><text x="308" y="36">K2</text><text x="448" y="36">K3</text>
+            <text x="588" y="36">K4</text><text x="728" y="36">K5</text>
+          </g>
+          <g class="reading first">
+            <text x="0" y="107">Reader 1</text>
+            <path d="M132 102H168C224 102 238 76 308 76C397 76 362 170 448 170"/>
+            <g transform="translate(168 102)"><rect/><text>B</text></g>
+            <g transform="translate(308 76)"><rect/><text>D</text></g>
+          </g>
+          <g class="reading second">
+            <text x="0" y="243">Reader 2</text>
+            <path d="M132 238H168C224 238 238 264 308 264C397 264 362 170 448 170"/>
+            <g transform="translate(168 238)"><rect/><text>C</text></g>
+            <g transform="translate(308 264)"><rect/><text>E</text></g>
+          </g>
+          <g class="reading both">
+            <path d="M448 170H728"/>
+            <g transform="translate(448 170)"><rect/><text>A</text></g>
+            <g transform="translate(588 170)"><rect/><text>A</text></g>
+            <g transform="translate(728 170)"><rect/><text>A</text></g>
+          </g>
         </svg>
         <div class="intro">
           <div>
             <p class="kicker">Lean 4 · Horty<span>’s reason model</span> · <span>Source </span>002e97a</p>
-            <h1>Precedent under<br> uncertain records.</h1>
-            <p class="abstract">Two readers agree the defense won five cases. They disagree about the facts. Set aside two cases. How many facts must a new ruling for the plaintiff cite to hold up under both readings?</p>
+            <h1>Precedent under<br> uncertain records</h1>
+            <p class="abstract">Two lawyers read five judgments. They agree that the plaintiffs lost but disagree about which facts were missing. How many facts must a new ruling cite to hold up under both readings?</p>
             <div class="actions">
               <a class="button" href="#workbench">Try the five cases</a>
-              <a href="#transfer-audit">See a plan fail</a>
+              <a href="#transfer-audit">Transfer audit</a>
             </div>
           </div>
           <div class="release">
-            <p>SeldenLean · v0.4.0 · 8 statements</p>
-            <p>Comparator · 6 proof checkers</p>
-            <p><a href="#results">See the results</a></p>
+            <p>SeldenLean v0.4.0</p>
+            <p>8 statements · 6 proof checkers</p>
+            <p><a href="#results">Browse the proofs</a></p>
           </div>
         </div>
       </div>
@@ -118,23 +122,22 @@
       <div class="wrap">
         <div class="head">
           <p class="kicker"><span>01</span> Workbench</p>
-          <h2>Which two cases?</h2>
-          <a class="example-link" href="#example">Start with one case</a>
-          <p>The defendant won all five for the same reason, and that reason is now raised against you. You have facts A, B, C, D and E. Each old plaintiff had all of them except one, and the two readers disagree about which one was missing in K1 and in K2.</p>
+          <h2>Which pair leaves one fact?</h2>
+          <a class="example-link" href="#example">One-case example</a>
+          <p>The same defense won all five cases. The new plaintiff faces that defense with all five facts, A through E. Each earlier plaintiff lacked one. In K1, one reader says B was missing and the other says C. To distinguish K1 on both readings, the court must cite B and C.</p>
           <div>
-            <p>To get past a case, your opinion has to cite the fact that was missing there. It has to work whichever reader is right.</p>
-            <p>A court may agree to set old cases aside. Two are enough to get down to one fact, if they are the right two. Set aside the wrong two and you still need all five.</p>
+            <p>One fact can distinguish several cases. Set aside two cases, then count the distinct letters left. Can you find a pair that leaves only A? Can you find one that still requires all five facts?</p>
           </div>
         </div>
 
         <div class="bench">
-          <div class="bench-bar"><span>Five cases · Two readings</span><button type="button" id="reset" hidden>Reset cases</button></div>
+          <div class="bench-bar"><span>Missing facts by case</span><button type="button" id="reset" hidden>Reset cases</button></div>
           <!-- The table is laid out as a drawing, and some browsers then stop reading it as a table. The roles keep it one. -->
           <div class="cases">
             <svg data-draw="cases-across" viewBox="0 0 640 100" preserveAspectRatio="none" aria-hidden="true"><g data-case="K1"><path class="first" d="M0 50C17 50 17 16 44 16L78 16C119 16 129 50 170 50"/><path class="second" d="M0 50C41 50 51 84 92 84L126 84C153 84 153 50 170 50"/></g><g data-case="K2"><path class="first" d="M170 50C187 50 187 16 214 16L248 16C289 16 299 50 340 50"/><path class="second" d="M170 50C211 50 221 84 262 84L296 84C323 84 323 50 340 50"/></g><path class="both" d="M-1202 50H2M168 50H172M338 50H592"/></svg>
             <svg data-draw="cases-down" viewBox="0 0 100 640" preserveAspectRatio="none" aria-hidden="true"><g data-case="K1"><path class="first" d="M50 0C50 17 16 17 16 44L16 78C16 119 50 129 50 170"/><path class="second" d="M50 0C50 41 84 51 84 92L84 126C84 153 50 153 50 170"/></g><g data-case="K2"><path class="first" d="M50 170C50 187 16 187 16 214L16 248C16 289 50 299 50 340"/><path class="second" d="M50 170C50 211 84 221 84 262L84 296C84 323 50 323 50 340"/></g><path class="both" d="M50 -52V2M50 168V172M50 338V592"/></svg>
             <table id="cases" role="table">
-              <caption>What the old plaintiff was missing</caption>
+              <caption>Case ID</caption>
               <thead role="rowgroup">
                 <tr role="row"><th role="columnheader" scope="col">Case</th><th role="columnheader" scope="col">Reader 1</th><th role="columnheader" scope="col">Reader 2</th></tr>
               </thead>
@@ -157,11 +160,11 @@
           </div>
 
           <div class="price">
-            <p class="label">Your opinion must cite</p>
+            <p class="label">The ruling must cite</p>
             <p class="count"><strong id="count">5</strong> <span id="unit">facts</span></p>
-            <p id="note" role="status">Nothing is set aside, so it has to cite all five.</p>
+            <p id="note" role="status">K1 requires B and C. K2 requires D and E. A covers the other three cases.</p>
             <table id="prices">
-              <caption>The best you can do</caption>
+              <caption>Fewest facts needed</caption>
               <tbody>
                 <tr><th scope="row">Cases set aside</th><td>0</td><td>1</td><td>2</td></tr>
                 <tr><th scope="row">Facts to cite</th><td>5</td><td>3</td><td>1</td></tr>
@@ -169,7 +172,7 @@
             </table>
           </div>
         </div>
-        <p class="source">Lean checks these prices, and the wrong two, <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Examples.lean#L79-L98">in the library's own examples</a>.</p>
+        <p class="source">Lean verifies the minimum at each limit. It also checks what happens when you set aside K3 and K4. <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Examples.lean#L79-L98">See the five cases in Lean</a></p>
       </div>
     </section>
 
@@ -177,10 +180,9 @@
       <div class="wrap split">
         <div>
           <p class="kicker">Worked example</p>
-          <h2>One old&nbsp;case, two&nbsp;lawyers</h2>
-          <p>Two lawyers read the same old case and disagree about its facts. An opinion that has to hold up on both accounts can cost more. SeldenLean proves how much, in Lean 4.</p>
-          <p>An old case went to the defendant. Two lawyers read the judgment. One says the plaintiff in that case had given notice but had no receipt. The other says she had a receipt but never gave notice. Now the same defense is raised against you, and you have both.</p>
-          <p>If you knew which lawyer was right, one fact would get you past the old case: the one that plaintiff did not have. You don't know, so an opinion in your favor has to cite both.</p>
+          <h2>Notice or a receipt?</h2>
+          <p>A plaintiff lost. One lawyer says she gave notice but had no receipt. Another says she had a receipt but never gave notice. The new plaintiff faces the same defense and has both.</p>
+          <p>On the first reading, the receipt distinguishes the new case. On the second, notice does. To distinguish the case under both readings, the court must cite both facts.</p>
         </div>
         <figure class="lawyers">
           <div>
@@ -189,7 +191,7 @@
             <p class="fact missing second"><small>Second lawyer</small>no notice</p>
           </div>
           <p class="opinion"><span class="fact cited first">receipt</span> <span class="fact cited second">notice</span></p>
-          <figcaption>Two facts, where one would do if you knew who was right. <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Examples.lean#L24-L42">Checked in Lean</a></figcaption>
+          <figcaption><a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Examples.lean#L24-L42">Checked in Lean</a></figcaption>
         </figure>
       </div>
     </section>
@@ -199,29 +201,29 @@
       <div class="wrap">
         <div class="head">
           <p class="kicker"><span>02</span> Results</p>
-          <h2>What is proved</h2>
-          <p>Each result links to its exact statement and to its proof, at one fixed version of the library.</p>
+          <h2>Theorems and proofs</h2>
+          <p>SeldenLean counts the facts a ruling must cite to distinguish earlier cases. Each statement below links to its proof in Lean 4.</p>
         </div>
 
         <div class="findings">
           <article class="split">
             <div>
-              <h3>There is no ceiling</h3>
-              <p>One old case that can be read in <i>n</i> ways can force an opinion to cite <i>n</i> facts, where a single fact would do if the right reading were known.</p>
+              <h3>One precedent can require arbitrarily many facts</h3>
+              <p>For any positive number <i>n</i>, there is a precedent with <i>n</i> readings. One fact suffices on each reading alone. A ruling that works on all of them must cite <i>n</i> facts.</p>
               <ul class="refs">
                 <li><code>one_case</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean#L33-L43" aria-label="one_case, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Price.lean#L130-L169" aria-label="one_case, proof">proof</a></li>
               </ul>
             </div>
             <figure class="many">
               <svg data-draw="ceiling" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="both" d="M0 50H16"/><path stroke="#95c3eb" d="M16 50C48 50 44 4.0 78 4.0H100"/><path stroke="#a4caec" d="M16 50C48 50 44 12.4 78 12.4H100"/><path stroke="#b2d2ed" d="M16 50C48 50 44 20.7 78 20.7H100"/><path stroke="#c1d9ee" d="M16 50C48 50 44 29.1 78 29.1H100"/><path stroke="#d0e1ef" d="M16 50C48 50 44 37.5 78 37.5H100"/><path stroke="#dfe8f0" d="M16 50C48 50 44 45.8 78 45.8H100"/><path stroke="#e6e8e7" d="M16 50C48 50 44 54.2 78 54.2H100"/><path stroke="#e7e1d4" d="M16 50C48 50 44 62.5 78 62.5H100"/><path stroke="#e8dac1" d="M16 50C48 50 44 70.9 78 70.9H100"/><path stroke="#e9d3ae" d="M16 50C48 50 44 79.3 78 79.3H100"/><path stroke="#eacb9a" d="M16 50C48 50 44 87.6 78 87.6H100"/><path stroke="#ebc487" d="M16 50C48 50 44 96.0 78 96.0H100"/><path class="square" stroke="#95c3eb" d="M100 4.0h.01"/><path class="square" stroke="#a4caec" d="M100 12.4h.01"/><path class="square" stroke="#b2d2ed" d="M100 20.7h.01"/><path class="square" stroke="#c1d9ee" d="M100 29.1h.01"/><path class="square" stroke="#d0e1ef" d="M100 37.5h.01"/><path class="square" stroke="#dfe8f0" d="M100 45.8h.01"/><path class="square" stroke="#e6e8e7" d="M100 54.2h.01"/><path class="square" stroke="#e7e1d4" d="M100 62.5h.01"/><path class="square" stroke="#e8dac1" d="M100 70.9h.01"/><path class="square" stroke="#e9d3ae" d="M100 79.3h.01"/><path class="square" stroke="#eacb9a" d="M100 87.6h.01"/><path class="square" stroke="#ebc487" d="M100 96.0h.01"/></svg>
-              <figcaption><span>one old case</span> <span><i>n</i> readings</span> <span><i>n</i> facts</span></figcaption>
+              <figcaption><span>one precedent</span> <span><i>n</i> readings</span> <span><i>n</i> facts</span></figcaption>
             </figure>
           </article>
 
           <article class="split">
             <div>
-              <h3>Setting cases aside has an exact exchange rate</h3>
-              <p>Setting aside an old case that could be answered saves at most one citation per reading. Some records reach that limit at every step. The five cases above do, at two citations a case.</p>
+              <h3>How much can setting a case aside save?</h3>
+              <p>If every adverse precedent can be distinguished on each reading, restoring a case adds at most one fact per reading. The five cases reach that bound twice. Putting K2 back adds D and E. Putting K1 back adds B and C.</p>
               <ul class="refs">
                 <li><code>Record.restore</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean#L49-L54" aria-label="Record.restore, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/SetAside.lean#L86-L117" aria-label="Record.restore, proof">proof</a></li>
                 <li><code>price_list</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean#L65-L73" aria-label="price_list, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Price.lean#L328-L345" aria-label="price_list, proof">proof</a></li>
@@ -259,22 +261,22 @@
 
           <article class="split">
             <div>
-              <h3>What readers disagree about matters more than how many there are</h3>
-              <p>Suppose they agree on what the losing side had in each old case, and argue about anything else, such as why it lost. Then putting a case back never costs more than one citation, with two readings or with two thousand.</p>
+              <h3>When the readers agree on the plaintiff’s facts</h3>
+              <p>Readers may disagree about why a plaintiff lost yet agree on every fact in the plaintiff’s favor. If they agree on those facts in each case and each adverse precedent can be distinguished on every reading, restoring a case adds at most one fact in total.</p>
               <ul class="refs">
                 <li><code>Record.restore_of_agree</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean#L56-L61" aria-label="Record.restore_of_agree, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/SetAside.lean#L131-L161" aria-label="Record.restore_of_agree, proof">proof</a></li>
               </ul>
             </div>
             <figure class="many">
               <svg data-draw="agree" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="both" d="M0 50H16"/><path stroke="#95c3eb" d="M16 50C32 50 28 4.0 44 4.0H50C66 4.0 62 50 80 50"/><path stroke="#a4caec" d="M16 50C32 50 28 12.4 44 12.4H50C66 12.4 62 50 80 50"/><path stroke="#b2d2ed" d="M16 50C32 50 28 20.7 44 20.7H50C66 20.7 62 50 80 50"/><path stroke="#c1d9ee" d="M16 50C32 50 28 29.1 44 29.1H50C66 29.1 62 50 80 50"/><path stroke="#d0e1ef" d="M16 50C32 50 28 37.5 44 37.5H50C66 37.5 62 50 80 50"/><path stroke="#dfe8f0" d="M16 50C32 50 28 45.8 44 45.8H50C66 45.8 62 50 80 50"/><path stroke="#e6e8e7" d="M16 50C32 50 28 54.2 44 54.2H50C66 54.2 62 50 80 50"/><path stroke="#e7e1d4" d="M16 50C32 50 28 62.5 44 62.5H50C66 62.5 62 50 80 50"/><path stroke="#e8dac1" d="M16 50C32 50 28 70.9 44 70.9H50C66 70.9 62 50 80 50"/><path stroke="#e9d3ae" d="M16 50C32 50 28 79.3 44 79.3H50C66 79.3 62 50 80 50"/><path stroke="#eacb9a" d="M16 50C32 50 28 87.6 44 87.6H50C66 87.6 62 50 80 50"/><path stroke="#ebc487" d="M16 50C32 50 28 96.0 44 96.0H50C66 96.0 62 50 80 50"/><path class="both" d="M80 50H100"/><path class="square both" d="M100 50h.01"/></svg>
-              <figcaption><span>one old case</span> <span>why it lost</span> <span>one fact at most</span></figcaption>
+              <figcaption><span>one precedent</span> <span>why it lost</span> <span>one fact at most</span></figcaption>
             </figure>
           </article>
 
           <article class="split">
             <div>
-              <h3>Asking first can lose you the case</h3>
-              <p>You could bring a small test case, to see which reading the court follows. There is a record with two test cases to choose from. A court that gives one reason at a time has to answer both the same way, and its reason tells you which reading is right. After the first test you can still win your own dispute. After the second you cannot, whatever you cite. The second test included your own facts, and its answer is now a precedent.</p>
+              <h3>A test case can rule out a later claim</h3>
+              <p>Either test case reveals which reading the court follows when it gives a single reason. After the first test, one fact wins the plaintiff’s later claim. The second test includes every fact the plaintiff could cite. Losing that test rules out the later claim.</p>
               <ul class="refs">
                 <li><code>two_tests</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean#L83-L104" aria-label="two_tests, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/TestCase.lean#L160-L196" aria-label="two_tests, proof">proof</a></li>
                 <li><code>lost_test_binds</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean#L75-L81" aria-label="lost_test_binds, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/TestCase.lean#L29-L38" aria-label="lost_test_binds, proof">proof</a></li>
@@ -283,15 +285,15 @@
             <figure class="tests" aria-hidden="true">
               <div>
                 <svg data-draw="test-first" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="first" d="M8 50C15 50 14 18 22 18H100"/><path class="second" d="M8 50C15 50 14 82 22 82H100"/><path class="both" d="M0 50H9"/></svg>
-                <p class="test"><b>First test</b>, a stranger's facts <code>photo witness</code></p>
+                <p class="test"><b>First test</b> <code>photo witness</code></p>
                 <p class="fact cited first">receipt</p>
                 <p class="fact cited second">notice</p>
               </div>
               <div>
                 <svg data-draw="test-second" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="first" d="M8 50C15 50 14 18 22 18H90"/><path class="second" d="M8 50C15 50 14 82 22 82H90"/><path class="both" d="M0 50H9"/></svg>
-                <p class="test"><b>Second test</b>, your facts as well <code>photo witness <b>notice receipt</b></code></p>
+                <p class="test"><b>Second test</b> <code>photo witness <b>notice receipt</b></code></p>
                 <span class="stop"></span><span class="stop"></span>
-                <p class="lost">nothing you cite wins</p>
+                <p class="lost">no winning argument</p>
               </div>
             </figure>
           </article>
@@ -299,16 +301,16 @@
 
         <div class="split">
           <article>
-            <h3>The model underneath</h3>
-            <p>Precedent works here the way it does in John Horty's <a href="https://doi.org/10.1017/S1352325211000036">reason model</a>. A new ruling may go either way, as long as it does not contradict an old one. The first theorem shows that the library's test for contradiction is the same as Horty's. The second says what a shortest opinion is: the smallest set of facts that answers every case in the way.</p>
+            <h3>Horty’s reason model</h3>
+            <p>In John Horty’s <a href="https://doi.org/10.1017/S1352325211000036">reason model</a>, a new ruling must be consistent with past decisions. The first theorem proves that SeldenLean’s test for consistency agrees with Horty’s. The second characterizes the shortest ruling by the smallest set of facts that distinguishes every adverse precedent.</p>
             <ul class="refs">
               <li><code>consistent_iff_no_cycle</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean#L15-L20" aria-label="consistent_iff_no_cycle, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Gap.lean#L23-L40" aria-label="consistent_iff_no_cycle, proof">proof</a></li>
               <li><code>shortest_opinion</code> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean#L24-L31" aria-label="shortest_opinion, statement">statement</a> <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Gap.lean#L158-L170" aria-label="shortest_opinion, proof">proof</a></li>
             </ul>
           </article>
           <article>
-            <h3>What the proofs do not say</h3>
-            <p>They do not say that the model is good law. Real courts also weigh facts, argue about when two facts are the same, and care which court decided the old case. None of that is modeled. The records that reach the highest price were built to reach it. No mathematician or lawyer has reviewed the definitions independently.</p>
+            <h3>Limits of the model</h3>
+            <p>The model omits the weight of facts, disputes over whether two facts are equivalent, and the authority of the deciding court. The examples that attain the bounds are constructed. No mathematician or lawyer has reviewed the definitions independently.</p>
           </article>
         </div>
       </div>
@@ -319,9 +321,9 @@
       <div class="wrap">
         <div class="head">
           <p class="kicker"><span>03</span> Article 6</p>
-          <h2>Do readers really disagree?</h2>
-          <p>Yes. For a <a href="https://doi.org/10.1145/3594536.3595158">study published in 2023</a>, 27 people annotated judgments of the European Court of Human Rights on the right to a fair trial. All 27 read the same 8 judgments. On none of the 8 did everyone record the same facts, and one judgment came back in 18 different versions.</p>
-          <p>The price depends on what the losing side had. The readers disagree about that in 44 of the 375 judgments that more than one person read. A new dispute can then get past the judgment on one person's reading and fail on another's, whatever it cites.</p>
+          <h2>Where readers disagreed</h2>
+          <p>In a <a href="https://doi.org/10.1145/3594536.3595158">study published in 2023</a>, 27 people annotated judgments of the European Court of Human Rights on the right to a fair trial. All 27 read the same 8 judgments. On none of the 8 did everyone record the same facts, and one judgment came back in 18 different versions.</p>
+          <p>Readers disagreed about facts favoring the losing side in 44 of the 375 judgments that more than one person read. In the model, a new claim can then succeed on one reading and fail on another, whatever facts it cites.</p>
         </div>
 
         <figure class="reader-chart">
@@ -334,19 +336,19 @@
         <figure class="judgments">
           <svg data-draw="judgments" viewBox="0 0 407 100" preserveAspectRatio="none" aria-hidden="true"><path class="same" d="M0.5 0V100M1.5 0V100M2.5 0V100M3.5 0V100M4.5 0V100M5.5 0V100M6.5 0V100M7.5 0V100M8.5 0V100M9.5 0V100M10.5 0V100M11.5 0V100M12.5 0V100M13.5 0V100M14.5 0V100M15.5 0V100M16.5 0V100M17.5 0V100M18.5 0V100M19.5 0V100M20.5 0V100M21.5 0V100M22.5 0V100M23.5 0V100M24.5 0V100M25.5 0V100M26.5 0V100M27.5 0V100M28.5 0V100M29.5 0V100M30.5 0V100M31.5 0V100M32.5 0V100M33.5 0V100M34.5 0V100M35.5 0V100M36.5 0V100M37.5 0V100M38.5 0V100M39.5 0V100M40.5 0V100M41.5 0V100M42.5 0V100M43.5 0V100M44.5 0V100M45.5 0V100M46.5 0V100M47.5 0V100M48.5 0V100M49.5 0V100M50.5 0V100M51.5 0V100M52.5 0V100M53.5 0V100M54.5 0V100M55.5 0V100M56.5 0V100M57.5 0V100M58.5 0V100M59.5 0V100M60.5 0V100M61.5 0V100M62.5 0V100M63.5 0V100"/><path class="winner" d="M80.5 0V100M81.5 0V100M82.5 0V100M83.5 0V100M84.5 0V100M85.5 0V100M86.5 0V100M87.5 0V100M88.5 0V100M89.5 0V100M90.5 0V100M91.5 0V100M92.5 0V100M93.5 0V100M94.5 0V100M95.5 0V100M96.5 0V100M97.5 0V100M98.5 0V100M99.5 0V100M100.5 0V100M101.5 0V100M102.5 0V100M103.5 0V100M104.5 0V100M105.5 0V100M106.5 0V100M107.5 0V100M108.5 0V100M109.5 0V100M110.5 0V100M111.5 0V100M112.5 0V100M113.5 0V100M114.5 0V100M115.5 0V100M116.5 0V100M117.5 0V100M118.5 0V100M119.5 0V100M120.5 0V100M121.5 0V100M122.5 0V100M123.5 0V100M124.5 0V100M125.5 0V100M126.5 0V100M127.5 0V100M128.5 0V100M129.5 0V100M130.5 0V100M131.5 0V100M132.5 0V100M133.5 0V100M134.5 0V100M135.5 0V100M136.5 0V100M137.5 0V100M138.5 0V100M139.5 0V100M140.5 0V100M141.5 0V100M142.5 0V100M143.5 0V100M144.5 0V100M145.5 0V100M146.5 0V100M147.5 0V100M148.5 0V100M149.5 0V100M150.5 0V100M151.5 0V100M152.5 0V100M153.5 0V100M154.5 0V100M155.5 0V100M156.5 0V100M157.5 0V100M158.5 0V100M159.5 0V100M160.5 0V100M161.5 0V100M162.5 0V100M163.5 0V100M164.5 0V100M165.5 0V100M166.5 0V100M167.5 0V100M168.5 0V100M169.5 0V100M170.5 0V100M171.5 0V100M172.5 0V100M173.5 0V100M174.5 0V100M175.5 0V100M176.5 0V100M177.5 0V100M178.5 0V100M179.5 0V100M180.5 0V100M181.5 0V100M182.5 0V100M183.5 0V100M184.5 0V100M185.5 0V100M186.5 0V100M187.5 0V100M188.5 0V100M189.5 0V100M190.5 0V100M191.5 0V100M192.5 0V100M193.5 0V100M194.5 0V100M195.5 0V100M196.5 0V100M197.5 0V100M198.5 0V100M199.5 0V100M200.5 0V100M201.5 0V100M202.5 0V100M203.5 0V100M204.5 0V100M205.5 0V100M206.5 0V100M207.5 0V100M208.5 0V100M209.5 0V100M210.5 0V100M211.5 0V100M212.5 0V100M213.5 0V100M214.5 0V100M215.5 0V100M216.5 0V100M217.5 0V100M218.5 0V100M219.5 0V100M220.5 0V100M221.5 0V100M222.5 0V100M223.5 0V100M224.5 0V100M225.5 0V100M226.5 0V100M227.5 0V100M228.5 0V100M229.5 0V100M230.5 0V100M231.5 0V100M232.5 0V100M233.5 0V100M234.5 0V100M235.5 0V100M236.5 0V100M237.5 0V100M238.5 0V100M239.5 0V100M240.5 0V100M241.5 0V100M242.5 0V100M243.5 0V100M244.5 0V100M245.5 0V100M246.5 0V100M247.5 0V100M248.5 0V100M249.5 0V100M250.5 0V100M251.5 0V100M252.5 0V100M253.5 0V100M254.5 0V100M255.5 0V100M256.5 0V100M257.5 0V100M258.5 0V100M259.5 0V100M260.5 0V100M261.5 0V100M262.5 0V100M263.5 0V100M264.5 0V100M265.5 0V100M266.5 0V100M267.5 0V100M268.5 0V100M269.5 0V100M270.5 0V100M271.5 0V100M272.5 0V100M273.5 0V100M274.5 0V100M275.5 0V100M276.5 0V100M277.5 0V100M278.5 0V100M279.5 0V100M280.5 0V100M281.5 0V100M282.5 0V100M283.5 0V100M284.5 0V100M285.5 0V100M286.5 0V100M287.5 0V100M288.5 0V100M289.5 0V100M290.5 0V100M291.5 0V100M292.5 0V100M293.5 0V100M294.5 0V100M295.5 0V100M296.5 0V100M297.5 0V100M298.5 0V100M299.5 0V100M300.5 0V100M301.5 0V100M302.5 0V100M303.5 0V100M304.5 0V100M305.5 0V100M306.5 0V100M307.5 0V100M308.5 0V100M309.5 0V100M310.5 0V100M311.5 0V100M312.5 0V100M313.5 0V100M314.5 0V100M315.5 0V100M316.5 0V100M317.5 0V100M318.5 0V100M319.5 0V100M320.5 0V100M321.5 0V100M322.5 0V100M323.5 0V100M324.5 0V100M325.5 0V100M326.5 0V100M327.5 0V100M328.5 0V100M329.5 0V100M330.5 0V100M331.5 0V100M332.5 0V100M333.5 0V100M334.5 0V100M335.5 0V100M336.5 0V100M337.5 0V100M338.5 0V100M339.5 0V100M340.5 0V100M341.5 0V100M342.5 0V100M343.5 0V100M344.5 0V100M345.5 0V100M346.5 0V100"/><path class="loser" d="M363.5 0V100M364.5 0V100M365.5 0V100M366.5 0V100M367.5 0V100M368.5 0V100M369.5 0V100M370.5 0V100M371.5 0V100M372.5 0V100M373.5 0V100M374.5 0V100M375.5 0V100M376.5 0V100M377.5 0V100M378.5 0V100M379.5 0V100M380.5 0V100M381.5 0V100M382.5 0V100M383.5 0V100M384.5 0V100M385.5 0V100M386.5 0V100M387.5 0V100M388.5 0V100M389.5 0V100M390.5 0V100M391.5 0V100M392.5 0V100M393.5 0V100M394.5 0V100M395.5 0V100M396.5 0V100M397.5 0V100M398.5 0V100M399.5 0V100M400.5 0V100M401.5 0V100M402.5 0V100M403.5 0V100M404.5 0V100M405.5 0V100M406.5 0V100"/></svg>
           <figcaption style="--parts: 64fr 16fr 267fr 16fr 44fr">
-            <p><b>64</b> everyone recorded the same facts</p>
-            <p><b>267</b> they differ only about what the winner had</p>
-            <p><b>44</b> they differ about what the loser had</p>
+            <p><b>64</b> identical fact records</p>
+            <p><b>267</b> disagreement only about the winner’s facts</p>
+            <p><b>44</b> disagreement about the loser’s facts</p>
           </figcaption>
         </figure>
         <div class="split recorded">
-          <p>The data cannot show how often that happens in practice. Hardly anyone recorded the losing side's facts: 133 of them, against 2,347 for the winner.</p>
+          <p>Readers recorded far fewer facts for the losing side, just 133 of them, against 2,347 for the winner. These counts cannot tell us how often a disagreement changes an outcome in court.</p>
           <figure aria-hidden="true">
             <p style="--share: 100%"><b>2,347</b> for the winner</p>
             <p style="--share: 5.67%"><b>133</b> for the loser</p>
           </figure>
         </div>
-        <p class="source">The <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/data/README.md">table and the script</a> are in the library. The annotations are by Jack Mumford, Katie Atkinson and Trevor Bench-Capon and their annotators, <a href="https://github.com/jamumford/ECHR_Article6_ADM_Ascribe/tree/786da0935e9d996edf5d33188ea5be9ea5b204ce">released under CC0</a>.</p>
+        <p class="source">The <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/data/README.md">table and the script</a> are in the library. Jack Mumford, Katie Atkinson and Trevor Bench-Capon published the annotations, <a href="https://github.com/jamumford/ECHR_Article6_ADM_Ascribe/tree/786da0935e9d996edf5d33188ea5be9ea5b204ce">released under CC0</a>.</p>
       </div>
     </section>
 
@@ -354,13 +356,13 @@
       <div class="wrap split">
         <div>
           <p class="kicker"><span>04</span> Transfer audit</p>
-          <h2>Approved on two readings, checked on four</h2>
-          <p>The same trouble turns up outside the law. A sign-off policy is approved on two readings of a rule and then runs against four. Every one-step check still passes. The two-step plan that was approved does not. A separate Lean program finds the branch where it fails, and <a href="https://github.com/vinicius-pi/selden-transfer-audit/blob/451f7fa4a0066ccdfda30308a43ebb329b3d507e/lean/ExportFixture.lean#L76-L81">a kernel-checked theorem</a> confirms the verdict for that example.</p>
+          <h2>Where the export plan fails</h2>
+          <p>In this example, both Compliance readings approve an export plan. Both Security readings reject it at the second step. Every one-step plan approved by Compliance still passes under all four readings. The audit identifies the failing branch. <a href="https://github.com/vinicius-pi/selden-transfer-audit/blob/451f7fa4a0066ccdfda30308a43ebb329b3d507e/lean/ExportFixture.lean#L76-L81">A kernel-checked theorem</a> confirms this result.</p>
           <p class="source">The program is <a href="https://github.com/vinicius-pi/selden-transfer-audit">selden-transfer-audit</a>, built on SeldenLean 0.3.0.</p>
         </div>
         <figure class="plan" aria-hidden="true">
-          <p>approved on <br>these two</p>
-          <p>runs against <br>these as well</p>
+          <p>Compliance</p>
+          <p>Security</p>
           <div>
             <svg data-draw="plan" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path stroke="#95c3eb" d="M0 14H100"/><path stroke="#cbdeef" d="M0 38H100"/><path stroke="#e8dfce" d="M0 62H72"/><path stroke="#ebc487" d="M0 86H72"/></svg>
             <span class="step">one step</span>
@@ -376,9 +378,9 @@
       <div class="wrap split">
         <div>
           <p class="kicker"><span>05</span> Reproduce</p>
-          <h2>Check it yourself</h2>
-          <p>You need <a href="https://lean-lang.org/install/">Lean's installer</a>, which fetches the right version. The library uses nothing else.</p>
-          <p>You do not have to read the proofs to trust the results. Read the definitions in <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Basic.lean">Selden/Basic.lean</a> and the eight statements in <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean">Challenge.lean</a>, about 220 lines in all. The comparator, which needs Linux and bubblewrap, confirms that the library proves exactly those statements and has six proof checkers go over the proofs. <a href="https://github.com/vinicius-pi/SeldenLean/commit/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/checks">It passed on this version</a>.</p>
+          <h2>Reproduce the results</h2>
+          <p>Install <a href="https://lean-lang.org/install/">Lean</a> and run the commands in order. The toolchain file selects the Lean version. The comparator requires Linux and bubblewrap. The Article 6 analysis uses Python 3.</p>
+          <p>To review the model, read the definitions in <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Selden/Basic.lean">Selden/Basic.lean</a> and the eight statements in <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/Challenge.lean">Challenge.lean</a>, about 220 lines in all. The comparator matches the proofs to those statements and runs six proof checkers. <a href="https://github.com/vinicius-pi/SeldenLean/commit/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/checks">It passed on this version</a>.</p>
         </div>
         <div class="commands">
           <div class="bench-bar"><span>Terminal · SeldenLean 002e97a</span><button type="button" id="copy" hidden>Copy</button></div>
@@ -389,7 +391,7 @@ git checkout 002e97ae35bd6db4ebab7b16c1fb49e59ed0644c
 lake build                    <span># the proofs</span>
 lake test                     <span># no sorry, no axiom of choice</span>
 lake exe selden               <span># the prices above</span>
-lake comparator --paranoid    <span># Lean's own referee</span>
+lake comparator --paranoid    <span># check the statements and proofs</span>
 python3 data/article6.py      <span># the 27 readers</span></code></pre>
         </div>
       </div>
@@ -399,10 +401,9 @@ python3 data/article6.py      <span># the 27 readers</span></code></pre>
   <footer id="contact">
     <div class="wrap">
       <p>Vinícius M. Pimenta · <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/docs/research-metadata.yaml#L29-L42">AI contributions</a></p>
-      <p><a href="mailto:vinicius@seldenlean.tech">vinicius@seldenlean.tech</a> for a question about a proof (include the theorem's name). <a href="mailto:research@seldenlean.tech">research@seldenlean.tech</a> for anything else.</p>
-      <p><a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/CITATION.cff">How to cite</a> · <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/LICENSE">Apache 2.0</a> · <a href="https://github.com/vinicius-pi/SeldenLean/tree/v0.3.1">Versions up to 0.3.1</a> had more results under other names · <a href="https://github.com/vinicius-pi/seldenlean.tech">Source of this page</a></p>
+      <p><a href="mailto:vinicius@seldenlean.tech">vinicius@seldenlean.tech</a> for proof questions<br><a href="mailto:research@seldenlean.tech">research@seldenlean.tech</a> for research inquiries</p>
+      <p><a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/CITATION.cff">How to cite</a> · <a href="https://github.com/vinicius-pi/SeldenLean/blob/002e97ae35bd6db4ebab7b16c1fb49e59ed0644c/LICENSE">Apache 2.0</a> · <a href="https://github.com/vinicius-pi/SeldenLean/tree/v0.3.1">Earlier versions</a> · <a href="https://github.com/vinicius-pi/seldenlean.tech">Site source</a></p>
     </div>
-    <div class="wrap signature" aria-hidden="true">SeldenLean.tech</div>
   </footer>
 </body>
 </html>

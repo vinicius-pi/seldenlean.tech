@@ -8,12 +8,12 @@ const asides = new Set();
 
 function note(count, letters) {
   const out = asides.size;
-  if (out === 0) return 'Nothing is set aside, so it has to cite all five.';
-  if (letters.length === 0) return 'Nothing is in the way. An opinion still has to cite something, and any one fact will do.';
-  const cite = `It has to cite ${letters.join(', ').replace(/, (?=\w$)/, ' and ')}.`;
+  if (out === 0) return 'K1 requires B and C. K2 requires D and E. A covers the other three cases.';
+  if (letters.length === 0) return 'All five cases are set aside. The model still requires one fact. Any of the five will do.';
+  const cite = `Cite ${letters.join(', ').replace(/, (?=\w$)/, ' and ')}.`;
   const target = Number(best[Math.min(out, best.length - 1)].textContent);
-  if (count > target) return `${cite} A different choice would bring it down to ${target}.`;
-  return `${cite} Nobody can do better with ${out === 1 ? 'one case' : `${out} cases`} set aside.`;
+  if (count > target) return `${cite} Another choice needs only ${target} ${target === 1 ? 'fact' : 'facts'}.`;
+  return `${cite} This is the minimum with ${out === 1 ? 'one case' : `${out} cases`} set aside.`;
 }
 
 function update() {
