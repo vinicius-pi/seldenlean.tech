@@ -44,7 +44,7 @@ def svg(width, height, *shapes):
     return f'viewBox="0 0 {width} {height}" preserveAspectRatio="none" aria-hidden="true">' + "".join(shapes)
 
 
-# The hero: 27 people read the same 8 judgments
+# Article 6: 27 people read the same 8 judgments
 
 def readers(width=1400, height=470, top=8, version=24.3, reader=2.4):
     """At each judgment the people who recorded the same facts run side by side, and other versions keep apart."""
@@ -166,8 +166,11 @@ def together(stretches, down=False):
 
 
 def lawyers():
-    """One case, and the line before and after it."""
-    return svg(170, 100, apart(0, 170), together([(-16, 0), (170, 900)]))
+    """Run the two readings down the page, from the old judgment to the new ruling."""
+    branches = (f'<path class="{reader}" d="M0 50C24 50 16 {y} 45 {y}L125 {y}C154 {y} 146 50 170 50"/>'
+                for reader, y in (("first", 16), ("second", 84)))
+    return svg(100, 210, '<g transform="matrix(0 1 1 0 0 20)">', *branches,
+               together([(-18, 0), (170, 188)]), '</g>')
 
 
 def cases(down=False):
@@ -220,14 +223,16 @@ def agree():
 # Counts
 
 def judgments(gap=16):
-    """One line for each judgment that two or more people read: all agree, or not, and about which side."""
+    """One dot per judgment. Each group fills columns of ten from the bottom up."""
     report = read("SeldenLean", "data/article6.txt")
     count = lambda what: int(re.search(rf"{what}: (\d+)", report)[1])
     groups = {"same": count("recorded the same facts"), "winner": count("only what the winner had"),
               "loser": count("only what the loser had") + count("both")}
     shapes, at = "", 0
     for name, size in groups.items():
-        shapes += f'<path class="{name}" d="' + "".join(f"M{at + i}.5 0V100" for i in range(size)) + '"/>'
+        pitch = size / ((size + 9) // 10)
+        dots = (f"M{at + (i // 10 + .5) * pitch:.2f} {95 - 10 * (i % 10)}h.01" for i in range(size))
+        shapes += f'<path class="{name}" d="' + "".join(dots) + '"/>'
         at += size + gap
     return svg(at - gap, 100, shapes)
 

@@ -113,6 +113,52 @@
   addEventListener('hashchange', followFinding);
   followFinding();
 
+  const example = find('.lawyers');
+  const choicesBar = example.querySelector('.reading-choice');
+  choicesBar.hidden = false;
+  for (const button of choicesBar.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      const reading = button.dataset.reading;
+      example.dataset.reading = reading;
+      for (const option of choicesBar.children) option.setAttribute('aria-pressed', String(option === button));
+      for (const word of example.querySelectorAll('.opinion span')) {
+        word.hidden = reading !== 'both' && !word.classList.contains(reading);
+      }
+    });
+  }
+
+  // Both proofs use the same number of readings. Sample the original twelve
+  // curves at even intervals, keeping each endpoint paired with its curve.
+  const fans = [...document.querySelectorAll('.many')].map(figure => {
+    const separate = !!figure.querySelector('[data-draw="ceiling"]');
+    const caption = figure.querySelector('figcaption');
+    const paths = [...figure.querySelectorAll('path[stroke]:not(.square)')];
+    const marks = figure.querySelectorAll('.square');
+    const slider = document.createElement('input');
+    slider.type = 'range';
+    slider.min = '2';
+    slider.max = String(paths.length);
+    slider.setAttribute('aria-label', separate ? 'Readings of one case' : 'Readings that agree on the plaintiff’s facts');
+    slider.addEventListener('input', () => showReadings(slider.valueAsNumber));
+    caption.after(slider);
+    return { caption, paths, marks, slider, separate };
+  });
+  function showReadings(n) {
+    for (const {caption, paths, marks, slider, separate} of fans) {
+      const visible = new Set(Array.from({length: n}, (_, i) => Math.round(i * (paths.length - 1) / (n - 1))));
+      paths.forEach((line, i) => {
+        const display = visible.has(i) ? '' : 'none';
+        line.style.display = display;
+        if (separate) marks[i].style.display = display;
+      });
+      slider.value = String(n);
+      caption.firstElementChild.textContent = n + ' readings';
+      if (separate) caption.lastElementChild.textContent = n + ' facts';
+      slider.setAttribute('aria-valuetext', n + ' readings, ' + caption.lastElementChild.textContent);
+    }
+  }
+  showReadings(fans[0].paths.length);
+
   const chart = find('.reader-chart');
   if ('IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => {
@@ -125,7 +171,8 @@
   }
 
   function track() {
-    const threshold = find('header').offsetHeight + 24;
+    const headerHeight = find('header').offsetHeight;
+    const threshold = headerHeight + (innerHeight - headerHeight) / 4;
     const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
     const current = atEnd ? sections.length - 1 :
       sections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);

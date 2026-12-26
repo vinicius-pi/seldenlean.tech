@@ -139,8 +139,13 @@ def check_two_lawyers():
     yours = re.search(r"def dispute[^⟨]*⟨\[(\w+), (\w+)\]", example).groups()
     lacked = [next(fact for fact in yours if fact != own) for own in had]
     figure = part('class="lawyers"', "</figure>")
+    check(re.findall(r"<small>(?:Gave |Kept a )(\w+)</small>", figure) == list(had),
+          f"the two lawyers say the earlier plaintiff had {had}")
     check(re.findall(r"</small>no (\w+)<", figure) == lacked == cited(figure), f"the two lawyers dispute {lacked}")
     check(parted("lawyers") == [(0, 170)], "the lawyers' lines should part at the one case")
+    check('transform="matrix(0 1 1 0 0 20)"' in figure, "the two readings must align with the lawyers")
+    check('price dispute .plaintiff 0 = some 1' in example and 'price dispute .plaintiff 0 = some 2' in example,
+          "check the number of facts for a single reading and both together")
 
 
 def check_many_readers():
@@ -151,6 +156,10 @@ def check_many_readers():
         squares = re.findall(r'<path class="square[^"]*"(?: stroke="(\S+)")? d="M100 ([\d.]+)h', drawing(name))
         check(len(set(readers)) == len(ends) == 12 and squares == (readers if name == "ceiling" else [("", "50")]),
               f"in {name} the lines and the squares do not match")
+        caption = part(f'data-draw="{name}"', "</figure>")
+        facts = f"{len(squares)} facts" if name == "ceiling" else "1 extra fact at most"
+        check(f"<figcaption><span>{len(readers)} readings</span> <span>{facts}</span></figcaption>" in caption,
+              f"check the caption for {name} with scripts disabled")
 
 
 def check_two_tests():
@@ -191,7 +200,7 @@ def check_readers():
     review = "No mathematician or lawyer has reviewed the definitions independently."
     check((review in text) == (review in read("docs/research-metadata.yaml")), "the page and the metadata disagree about review")
 
-    # One line for each judgment, in three groups, and a number under each group.
+    # One dot for each judgment, in three groups, and a number under each group.
     groups = [same, about_winner, about_loser]
     figure = part('class="judgments"', "</figure>")
     drawn = [line.count("M") for line in re.findall(r'<path class="\w+" d="([^"]+)"', drawing("judgments"))]
@@ -200,6 +209,19 @@ def check_readers():
     columns = [int(n) for n in re.findall(r"(\d+)fr", figure)]
     check(columns[::2] == groups and sum(columns) == number(r'viewBox="0 0 (\d+) ', figure),
           "the numbers are not under their groups")
+    markers = re.findall(r'<path class="(\w+)" d="([^"]+)"', drawing("judgments"))
+    check([name for name, _ in markers] == ["same", "winner", "loser"], "judgment groups out of order")
+    for i, (name, path) in enumerate(markers):
+        left = sum(columns[:2*i])
+        dots = [(float(x), int(y)) for x, y in re.findall(r"M([\d.]+) (\d+)h\.01", path)]
+        check(len(set(dots)) == groups[i] and all(left < x < left + groups[i] and y in range(5, 100, 10)
+                                                  for x, y in dots), f"check the dots for {name}")
+        check(all(abs(x - a) >= 8 or abs(y - b) >= 10 for n, (x, y) in enumerate(dots)
+                  for a, b in dots[:n]), f"overlapping dots for {name}")
+    only_loser = number(r"only what the loser had: (\d+)", report)
+    both_sides = number(r"both: (\d+)", report)
+    check(f"Of the {about_loser}, {only_loser} concerned the loser’s facts alone and {both_sides} concerned both sides." in text,
+          "check the breakdown of disagreements involving the loser")
     bars = re.findall(r'--share: ([\d.]+)%"><b>([\d,]+)</b>', source)
     check(bars == [("100", f"{winner:,}"), (f"{100 * loser / winner:.2f}", str(loser))],
           f"the bars should show {winner} and {loser}")
@@ -245,6 +267,15 @@ def check_related():
     ends = re.findall(r'd="M0 \d+H(\d+)"', drawing("plan"))
     check(ends == ["100" if ok == "true" else "72" for ok in passes], f"the plan passes on the readings {passes}")
     check(stops(part('class="plan"', "</figure>")) == passes.count("false"), "every line that stops needs a cross")
+    receipt = json.loads(read("evidence/agent.receipt.json", audit, commit))["witness"]
+    rows = re.findall(r'<li><span>([^<]+) <small>([^<]+)</small></span> <span>([^<]+)</span></li>',
+                      part('class="plan"', "</figure>"))
+    labels = [(f"{unit} · {scope}", outcome) for unit, scope, outcome in rows]
+    check(labels ==
+          [(name, "Accept" if result else "Reject") for name, result in receipt["individual_accepts"].items()],
+          "audit labels must match the signed-off plan's individual outcomes")
+    check([outcome for _, outcome in labels] == ["Accept" if result == "true" else "Reject" for result in passes],
+          "audit labels disagree with Lean")
 
 
 def check_page():

@@ -69,7 +69,7 @@ svg .both, svg .aside path { stroke: var(--agreed); stroke-width: 2; }
 .cases .missing { border: 1px solid var(--color); border-radius: 50%; }
 .cited { color: var(--color); }
 #letters .fact:not(.cited), .steps .fact:not(.cited) { color: var(--dim); text-decoration: line-through; }
-.opinion .cited, .tests .cited { font: 400 1.5rem/1.1 var(--display); }
+.tests .cited { font: 400 1.5rem/1.1 var(--display); }
 .stop {
   position: absolute;
   width: 0.9rem;
@@ -264,7 +264,7 @@ section { padding-block: var(--space); border-top: 1px solid var(--rule); }
 /* Two readers. Their lines part at a case they disagree about, each passes through the fact that reader
    says was missing, and a dashed line leads from there to the fact an opinion has to cite. draw.py
    puts the first reader at 16% of the height, the second at 84%, and both at 50% where they agree. */
-.lawyers, .cases { --square: 3rem; --height: 15rem; --foot: 1.5rem; position: relative; z-index: 0; }
+.cases { --square: 3rem; --height: 15rem; --foot: 1.5rem; position: relative; z-index: 0; }
 .missing { position: absolute; }
 .missing::after { content: ""; position: absolute; left: calc(50% - 0.5px); top: 100%; height: var(--drop); border-left: 1px dashed var(--color); opacity: 0.6; }
 .missing.first { --drop: calc(var(--height) * 0.84 - var(--square) / 2 + var(--foot)); }
@@ -277,15 +277,40 @@ section { padding-block: var(--space); border-top: 1px solid var(--rule); }
 #results { padding-top: 0; }
 .story .wrap, #results > .wrap { padding-top: var(--space); }
 .story .wrap::before, #results > .wrap::before { content: ""; position: absolute; inset: 0 var(--gutter) auto; border-top: 1px solid var(--rule); }
-.lawyers { --word: 9rem; }
-.lawyers div { position: relative; height: calc(var(--height) + var(--foot)); }
-.lawyers svg { height: var(--height); }
-.lawyers .fact { width: var(--word); margin: 0; font-size: 1rem; }
-.lawyers .missing { left: calc(50% + 0.25rem); top: calc(var(--height) * 0.84 - var(--square) / 2); }
-.lawyers .missing.first { left: calc(50% - 0.25rem - var(--word)); top: calc(var(--height) * 0.16 - var(--square) / 2); }
-.lawyers small { position: absolute; left: 0; width: 100%; text-align: center; bottom: calc(100% + 0.5rem); color: inherit; font-family: var(--sans); font-weight: 400; line-height: 1.2; white-space: nowrap; }
-.opinion { display: flex; justify-content: center; gap: 0.5rem; }
-.lawyers figcaption { margin-top: 1.5rem; text-align: center; }
+
+.lawyers { text-align: center; container-type: inline-size; }
+.reading-choice:not([hidden]) {
+  display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule);
+}
+.reading-choice button {
+  font: 400 .9375rem/1.4 var(--sans); padding: .75rem 0; color: var(--label);
+  border-bottom: 1px solid transparent; margin-bottom: -1px;
+}
+.reading-choice button:hover, .reading-choice button[aria-pressed="true"] { color: var(--ink); }
+.reading-choice button[aria-pressed="true"] { border-color: currentColor; }
+.evidence { position: relative; margin: 1.5rem 0 1rem; }
+.evidence svg { height: 13rem; width: 72%; margin: auto; stroke-width: 1.5; }
+.evidence .missing {
+  width: 47%; top: 50%; transform: translateY(-50%); height: auto; padding: .625rem 0;
+  font: 400 clamp(1.375rem, 2.4vw, 2.5rem)/1.15 var(--display); letter-spacing: -.02em; margin: 0;
+}
+.evidence .missing::after { content: none; }
+.evidence .missing.first { left: 2%; }
+.evidence .missing.second { right: 2%; }
+.evidence small { font: 400 .875rem/1.5 var(--sans); margin-bottom: .125rem; color: var(--body); }
+.lawyers[data-reading="first"] .evidence path.second,
+.lawyers[data-reading="second"] .evidence path.first { opacity: .25; }
+.lawyers[data-reading="first"] .evidence p.second,
+.lawyers[data-reading="second"] .evidence p.first { color: var(--label); }
+.lawyers[data-reading="first"] .second small,
+.lawyers[data-reading="second"] .first small { color: inherit; }
+.opinion { color: var(--ink); font: 400 clamp(1.5rem, 2.45vw, 2.5rem)/1.2 var(--display); letter-spacing: -.02em; }
+.opinion .cited:not([hidden]) { display: inline; font: inherit; }
+.opinion .cited[hidden] { display: none; }
+@container (max-width: 18rem) {
+  .opinion { font-size: 8.4cqw; }
+  .evidence small, .reading-choice button { font-size: .75rem; }
+}
 
 /* Five old cases. The table is the drawing: each cell sits on its reader's line. */
 .bench { display: grid; grid-template-columns: 19rem minmax(0, 1fr); margin-top: 2rem; }
@@ -402,11 +427,18 @@ section { padding-block: var(--space); border-top: 1px solid var(--rule); }
 }
 
 /* Any number of readers. The lines stop at the middle of the squares. */
-.many { --square: 1.25rem; }
+.many { --square: .6875rem; }
 .many svg { width: calc(100% - var(--square) / 2); height: 12rem; stroke-width: 1.5; }
-.many .square { stroke-width: var(--square); stroke-linecap: square; }
+.many .square { stroke-width: var(--square); stroke-linecap: round; }
 .many .square.both { stroke: var(--ink); }
-.many figcaption { display: flex; justify-content: space-between; margin-top: 1.4rem; }
+.many figcaption { display: flex; justify-content: space-between; margin-top: 1.5rem; color: var(--body); }
+.many input {
+  display: block; width: 100%; height: 2.25rem; cursor: pointer; appearance: none;
+  background: linear-gradient(var(--dim),var(--dim)) center/100% 1px no-repeat;
+}
+.many input::-webkit-slider-thumb { appearance: none; width: .875rem; height: .875rem; background: var(--ink); border-radius: 50%; }
+.many input::-moz-range-thumb { width: .875rem; height: .875rem; background: var(--ink); border: none; border-radius: 50%; }
+@media (forced-colors: active) { .many input { appearance: auto; } }
 
 .steps { --square: 3.25rem; display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; }
 .steps div { display: grid; grid-template-columns: repeat(2, var(--square)); gap: 0.5rem; }
@@ -433,16 +465,19 @@ section { padding-block: var(--space); border-top: 1px solid var(--rule); }
 .comparison { margin-top: var(--space); }
 .comparison h3 { font-size: clamp(2rem, 3vw, 3rem); }
 .comparison p { margin-top: 0; }
-.judgments { margin-top: 2.5rem; }
-.judgments svg { height: 4rem; stroke-width: 1; }
-.judgments .same { stroke: var(--faint); }
-.judgments .winner { stroke: var(--label); }
-.judgments .loser { stroke: var(--ink); }
-.judgments figcaption { display: grid; grid-template-columns: var(--parts); margin-top: 1.2rem; }
-.judgments p { margin: 0; line-height: 1.35; }
+.dot-key { margin: 2.5rem 0 1.25rem; font-size: .875rem; color: var(--label); }
+.judgments { container-type: inline-size; }
+.judgments svg { height: 23cqw; stroke-linecap: round; stroke-width: 1.12cqw; }
+.judgments .same { stroke: var(--ink); }
+.judgments .winner { stroke: var(--dim); }
+.judgments .loser { stroke: var(--second); }
+.judgments figcaption { display: grid; grid-template-columns: var(--parts); margin-top: 1.25rem; }
+.judgments p { margin: 0; line-height: 1.4; text-wrap: pretty; }
 .judgments p:nth-child(2) { grid-column: 3; }
-.judgments p:nth-child(3) { grid-column: 5; }
-.judgments b { display: block; margin-bottom: 0.7rem; color: var(--ink); font: 400 2.75rem/1 var(--display); letter-spacing: -0.04em; }
+.judgments p:nth-child(3) { grid-column: 5; min-width: 13rem; justify-self: end; text-align: right; }
+.judgments b { display: block; margin-bottom: .5rem; color: var(--ink); font: 400 2.75rem/1 var(--display); letter-spacing: -.035em; }
+.judgments p:last-child b, .breakdown span { color: var(--second); }
+.breakdown { margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
 .recorded { margin-top: 3.5rem; }
 .recorded figure p { color: var(--label); font-size: 0.9375rem; line-height: 1.35; }
 .recorded figure p + p { margin-top: 1.2rem; }
@@ -455,17 +490,26 @@ section { padding-block: var(--space); border-top: 1px solid var(--rule); }
 .commands { min-width: 0; }
 .commands pre { white-space: pre; overflow-x: auto; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); color: var(--ink); font-size: .875rem; line-height: 1.85; scrollbar-width: thin; scrollbar-color: var(--dim) transparent; }
 
-/* Four readings of a rule. draw.py puts them at 14%, 38%, 62% and 86% of the height, and stops two of them at the second step. */
-.plan { position: relative; padding-left: 8.5rem; }
-.plan > div { position: relative; height: 15rem; }
+/* The four rows follow the order of the readings in the audit receipt. */
+.plan { --label-width: 8rem; --outcome-width: 5rem; --lines: 18rem; position: relative; container-type: inline-size; }
+.plan figcaption { padding-bottom: 1rem; border-bottom: 1px solid var(--rule); color: var(--ink); }
+.plan ol { list-style: none; height: var(--lines); display: grid; grid-template-rows: repeat(4,1fr); padding: calc(var(--lines) * .02) 0; }
+.plan li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .9375rem; }
+.plan li span:first-child { width: calc(var(--label-width) - .5rem); line-height: 1.4; }
+.plan li small { display: block; color: var(--label); font-size: .8125rem; }
+.plan li span:last-child { color: var(--ink); }
+.plan li:nth-child(n+3) span:last-child { color: var(--dead); }
+.plan > div { position: absolute; bottom: 0; left: var(--label-width); right: var(--outcome-width); height: var(--lines); }
 .plan svg { stroke-width: 1.5; }
-.plan > p { position: absolute; left: 0; top: 26%; margin: 0; color: var(--label); font-size: 0.9375rem; line-height: 1.35; transform: translateY(-50%); }
-.plan > p + p { top: 74%; }
-.step { position: absolute; left: 34%; top: -0.2rem; bottom: 0; margin-left: -0.5px; padding-left: 0.6rem; border-left: 1px solid var(--dim); color: var(--label); font-size: 0.9375rem; line-height: 1; }
+.step { position: absolute; left: 34%; top: 0; bottom: 0; border-left: 1px dashed var(--dim); color: var(--label); font: .75rem var(--mono); padding: .25rem 0 0 .375rem; }
 .step + .step, .plan .stop { left: 72%; }
-.step + .step { margin-right: -1.25rem; }    /* the label may use the margin of the page */
 .plan .stop { top: 62%; }
 .plan .stop + .stop { top: 86%; }
+@container (max-width: 31rem) { .step span { display: none; } }
+@media (max-width: 68.75rem) {
+  .plan { --label-width: 7rem; --outcome-width: 4rem; }
+  .plan li { font-size: .875rem; }
+}
 
 footer { padding-block: 3rem 4rem; border-top: 1px solid var(--rule); font-size: 0.9375rem; }
 footer .wrap { display: flex; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; color: var(--label); }
@@ -512,8 +556,6 @@ footer p + p { line-height: 1.8; }
   .steps div { gap: 0.35rem; }
   .test { left: 0; }
   .tests > div::before { top: var(--top); }
-  .plan { padding-left: 5.9rem; }
-  .step { padding-left: 0.4rem; font-size: 0.875rem; }
   #reproduce .split { display: block; }
 }
 @media (max-width: 47.99rem) {
@@ -521,7 +563,7 @@ footer p + p { line-height: 1.8; }
   .bench .cases { margin-top: .5rem; }
   .bench .price { padding: 1rem 0; }
   .bench .cases button { font-size: .8125rem; padding: .375rem 0; }
-  .lawyers .opinion .cited, .tests .cited { font-size: 1.25rem; }
+  .tests .cited { font-size: 1.25rem; }
   .bench-bar { padding: .75rem 0; }
   .steps div { grid-template-columns: repeat(2, var(--square)); }
   .steps .fact { width: var(--square); height: var(--square); }
@@ -534,8 +576,8 @@ footer p + p { line-height: 1.8; }
   .commands pre { font-size: .8125rem; }
   .split > * + * { margin-top: 2.75rem; }
   .recorded > * + * { margin-top: 1.4rem; }
-  .lawyers { --word: min(7.75rem, 40vw); --square: 2.75rem; --height: 13rem; }
-  .lawyers .fact { font-size: 0.9375rem; }
+  .reading-choice button { font-size: .8125rem; }
+  .evidence svg { height: 11rem; }
 
   /* The same drawing, turned: the five cases run down. The unit is 1/20.5 of the width. */
   .bench { gap: 1rem; margin-top: 1.25rem; }
@@ -580,19 +622,18 @@ footer p + p { line-height: 1.8; }
   .count strong { font-size: 4rem; }
   #note { min-height: 5.2rem; margin-top: 1.4rem; }
 
-  .many { --square: 0.875rem; }
+  .many { --square: .625rem; }
   .many svg { height: 13rem; }
   .steps { --square: min(2.75rem, 11.5vw); }
   .steps b { font-size: 3.5rem; }
   .tests { --square: 2.5rem; --end: 5.75rem; }
   .tests .fact { font-size: 0.9375rem; }
   .comparison p { margin-top: 1.25rem; }
-  .judgments svg { height: 1.75rem; }
+  .judgments svg { stroke-width: 1.4cqw; }
   .judgments figcaption { grid-template-columns: 1fr; gap: 1.1rem; }
   .judgments p { display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; }
-  .judgments p:nth-child(n) { grid-column: 1; }
+  .judgments p:nth-child(n) { grid-column: 1; min-width: 0; text-align: left; justify-self: stretch; }
   .judgments b { margin: 0; }
-  .plan > div { height: 13rem; }
   footer .wrap { flex-direction: column; align-items: start; }
 }
 @media (max-width: 23rem) {
@@ -603,13 +644,7 @@ footer p + p { line-height: 1.8; }
   .utilities svg { width: .875rem; }
   .hero .wrap, header .wrap { padding-inline: 1rem; }
 }
-@media (max-width: 30rem) {
-  .step { top: -.75rem; }
-  .step + .step { margin-right: 0; }
-  .plan { padding-left: 5.25rem; }
-  .plan > p { font-size: .75rem; }
-  .step { font-size: .75rem; padding-left: .25rem; }
-}
+
 /* Container lengths also follow a reader's enlarged root font. */
 header { container-type: inline-size; }
 @container (max-width: 22rem) {
